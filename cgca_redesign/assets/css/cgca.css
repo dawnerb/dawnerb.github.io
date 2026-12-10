@@ -162,3 +162,26 @@ img.ph{background:linear-gradient(135deg,#1a2342,#0a0e1a)!important;color:transp
 .empty{color:var(--muted);padding:24px 0}
 @media (max-width:860px){.split,.feat,.feat.rev{grid-template-columns:minmax(0,1fr)}.feat.rev>figure{order:0}}
 @media (max-width:600px){.people,.people.small{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.person{padding:16px 10px}.avatar,.people.small .avatar{width:80px;height:80px}.initials{font-size:26px}.person h3{font-size:16px}.person .links a{padding:5px 10px}}
+
+/* ---------- Seminar list (assets/js/seminars.js) ---------- */
+.sem-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.sem-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:18px 20px;border-radius:var(--radius);background:var(--paper)}
+.sem-date{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:var(--bg);font-family:var(--head);line-height:1.1;padding:8px 4px;align-self:start}
+.sem-date b{font-size:28px}.sem-date span{font-size:13px;color:var(--muted)}
+.sem-item h3{font-size:19px;margin-bottom:4px}
+.sem-who{margin:0 0 2px}.sem-who b{font-weight:650}
+.sem-when{margin:0;color:var(--muted);font-size:15px}
+.sem-tag{display:inline-block;margin:0 0 8px;background:var(--gold);color:#121521;font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 10px}
+.sem-item.next{background:var(--space);color:#fff;padding:24px}
+.sem-item.next .sem-date{background:var(--gold);color:#121521}.sem-item.next .sem-date span{color:#3d3000}
+.sem-item.next h3{font-size:clamp(21px,2.2vw,26px)}
+.sem-item.next .sem-when{color:#c4c9d8}
+.sem-item.cancelled{opacity:.6}
+.sem-item details{margin-top:10px}
+.sem-item summary,.sem-past>summary{cursor:pointer;font-weight:650;color:var(--gold-ink);min-height:32px;display:flex;align-items:center}
+.sem-item.next summary{color:var(--gold)}
+.sem-item details p{margin:8px 0 0;font-size:16px;max-width:70ch}
+.sem-past{margin-top:28px}.sem-past>summary{font-family:var(--head);font-size:18px;color:var(--ink);margin-bottom:12px}
+.sem-empty{color:var(--muted);padding:12px 0}.sem-empty a{color:var(--gold-ink);font-weight:650}
+.sem-loading{color:var(--muted)}
+@media (max-width:520px){.sem-item{grid-template-columns:60px minmax(0,1fr);gap:12px;padding:14px}.sem-date b{font-size:22px}}

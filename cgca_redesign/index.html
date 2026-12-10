@@ -114,10 +114,6 @@
 .talk p{margin:0;color:var(--muted);font-size:16px}
 .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px;background:var(--line);color:var(--muted)}
 .talk.up .pill{background:var(--gold);color:#121521}
-.sem{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg)}
-.sem iframe{display:block;width:100%;height:430px;border:0}
-.sem .alt{padding:14px 18px;border-top:1px solid var(--line);font-size:15px;color:var(--muted);background:var(--paper)}
-.sem .alt a{color:var(--gold-ink);font-weight:650}
 .ev-grid h3.col{font-size:22px;margin-bottom:14px}
 @media (max-width:900px){.ev-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -130,8 +126,8 @@
     <div class="ev-grid">
       <div><h3 class="col">Public talks &amp; events</h3><ul class="talks" id="talks"></ul></div>
       <div><h3 class="col"><a href="seminars.html" style="text-decoration:none">Seminars</a></h3>
-        <div class="sem"><iframe src="https://feed.mikle.com/widget/v2/85765/" title="CGCA seminar listings" loading="lazy"></iframe>
-        <p class="alt">Weekly seminars by visiting and local scientists. <a href="seminars.html">See the full seminar schedule →</a></p></div>
+        <div data-seminars data-limit="3" data-past="no"><p class="sem-loading">Loading seminars…</p></div>
+        <p style="margin-top:14px"><a class="more" href="seminars.html">Full seminar schedule →</a></p>
       </div>
     </div>
   </div>
@@ -203,6 +199,7 @@
 </footer>
 
 <script src="assets/js/cgca.js"></script>
+<script src="assets/js/seminars.js"></script>
 <script>
 {
   // Public talks & events. Add new events to the top of this list; "Upcoming" / "Past" labels update automatically by date.
