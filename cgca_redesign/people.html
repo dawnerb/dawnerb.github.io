@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members | Leonard E. Parker Center for Gravitation, Cosmology &amp; Astrophysics</title>
+<meta name="claude:search" content="Page of a university astrophysics research centre website with a dark header band and clean cards. A searchable, filterable grid of the centre’s members with photos, roles, offices, phone numbers and email links.">
+<meta name="description" content="Faculty, researchers, graduate students and staff of the CGCA at UW-Milwaukee, with offices and contact details.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/cgca.css">
+<link rel="icon" href="assets/imgs/logos/cgca-logo.png">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/imgs/logos/cgca-logo-rev.png" alt=""><span>Center for Gravitation, Cosmology &amp; Astrophysics</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <ul class="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><button aria-expanded="false">About Us</button><ul class="drop">
+        <li><a href="antiharassment.html">Anti-Harassment Policy</a></li><li><a href="visitors.html">For visitors</a></li><li><a href="positions.html">Positions</a></li><li><a href="contact.html">Contact us</a></li></ul></li>
+      <li><button aria-expanded="false" aria-current="page">People</button><ul class="drop">
+        <li><a href="people.html" aria-current="page">Members</a></li><li><a href="faculty.html">Faculty</a></li><li><a href="directory.html">Directory</a></li><li><a href="former_members.html">Former members</a></li></ul></li>
+      <li><button aria-expanded="false">News &amp; Events</button><ul class="drop">
+        <li><a href="seminars.html">Seminars</a></li><li><a href="news.html">Recent news</a></li><li><a href="meetings.html">Meetings</a></li></ul></li>
+      <li><button aria-expanded="false">Research</button><ul class="drop">
+        <li><a href="research.html">Overview</a></li><li><a href="publications.html">Publications</a></li><li><a href="books.html">Books</a></li><li><a href="datacenter.html">Data Center</a></li><li><a href="students.html">For Students</a></li></ul></li>
+      <li><button aria-expanded="false">Internal</button><ul class="drop">
+        <li><a href="https://uwm.edu/physics/contact-us/conference-room-reqest/">Conference Room Request</a></li><li><a href="https://panthers.sharepoint.com/sites/PhysicsAstronomyTrainingandDocumentation">Physics &amp; Astronomy Training and Documentation</a></li></ul></li>
+      <li><button aria-expanded="false">For the Public</button><ul class="drop">
+        <li><a href="public.html">Overview</a></li><li><a href="astronomyclub.html">Astronomy Club / STARS@UWM</a></li><li><a href="maker.html">MakerFaire Milwaukee</a></li><li><a href="http://coffee.cgca.uwm.edu/">CoffeeShop Astrophysics</a></li><li><a href="http://uwm.edu/planetarium/">Manfred Olson Planetarium</a></li><li><a href="http://pulsarsearchcollaboratory.com/home/about/">Pulsar Search Collaboratory</a></li><li><a href="http://einstein.phys.uwm.edu/">Einstein@Home</a></li></ul></li>
+    </ul>
+    <div class="nav-extra">
+      <a class="fb" href="https://www.facebook.com/UWMCGCA" aria-label="CGCA on Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3h2v11h4V11h2.7l.3-3h-3z"/></svg></a>
+      <a class="btn gold gift" href="https://www.givecampus.com/campaigns/56011/donations/new?designation=leonardeparkercenterforgravitationcosmologyandastrophysicsfund&amp;a=10494202">Make a Gift</a>
+    </div>
+  </div>
+</header>
+
+<section class="phead"><div class="wrap">
+  <p class="kicker">People</p>
+  <h1>Members</h1>
+  <p class="lead">The Center for Gravitation, Cosmology and Astrophysics includes <a href="faculty.html">faculty</a>, staff, graduate students, and undergraduates.</p>
+</div></section>
+<main class="page"><div class="wrap">
+<div class="tools" role="search">
+<input id="q" type="search" placeholder="Search by name or role" aria-label="Search members">
+<button class="chip" aria-pressed="true" data-f="all">Everyone</button>
+<button class="chip" aria-pressed="false" data-f="fac">Faculty</button>
+<button class="chip" aria-pressed="false" data-f="res">Researchers &amp; postdocs</button>
+<button class="chip" aria-pressed="false" data-f="grad">Graduate students</button>
+<button class="chip" aria-pressed="false" data-f="staff">Staff</button>
+<span class="count" id="count" aria-live="polite"></span>
+</div>
+<ul class="people" id="list"></ul>
+<p class="empty" id="none" hidden>No one matches that search.</p>
+<p style="margin-top:36px;color:var(--muted)">Looking for someone who has moved on? See <a href="former_members.html" style="color:var(--gold-ink);font-weight:650">former members</a>.</p>
+</div></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><img src="assets/imgs/logos/cgca-logo-rev.png" alt=""><span>The Leonard E. Parker Center for Gravitation, Cosmology &amp; Astrophysics</span></a>
+      <p>The Center is supported by NASA, the National Science Foundation, the UW-Milwaukee College of Letters and Science, and the UW-Milwaukee Graduate School.</p>
+    </div>
+    <div><h3>Contact</h3><ul><li><a href="mailto:cgca-info@uwm.edu">cgca-info@uwm.edu</a></li><li><a href="contact.html">Contact us</a></li><li><a href="visitors.html">For visitors</a></li><li><a href="https://www.facebook.com/UWMCGCA">Facebook</a></li></ul></div>
+    <div><h3>Explore</h3><ul><li><a href="research.html">Research</a></li><li><a href="people.html">People</a></li><li><a href="publications.html">Publications</a></li><li><a href="seminars.html">Seminars</a></li><li><a href="antiharassment.html">Anti-Harassment Policy</a></li></ul></div>
+    <div class="ack">
+      <a class="uwm" href="https://www.uwm.edu"><img src="assets/imgs/logos/uwm-logo-on-dark.png" alt="University of Wisconsin–Milwaukee" width="200" height="73"></a>
+      <p>We <a href="https://uwm.edu/eqi/about/land-acknowledgement/">acknowledge</a> in Milwaukee that we are on traditional Potawatomi, Ho-Chunk and Menominee homeland along the southwest shores of Michigami, North America’s largest system of freshwater lakes, where the Milwaukee, Menominee and Kinnickinnic rivers meet and the people of Wisconsin’s sovereign Anishinaabe, Ho-Chunk, Menominee, Oneida and Mohican nations remain present.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/cgca.js"></script>
+<script>
+{
+const people = [["Lulu Agazie", "gyagazie.png", ["Graduate Student", "KIRC 4175"], "gyagazie@uwm.edu", null], ["Bruce Allen", "bruce.allen.png", ["Professor (Adjunct)"], "bruce.allen@aei.mpg.de", null], ["Warren Anderson", "anders15.png", ["Vis. Professor", "KIRC 4197", "414-229-3323"], "anders15@caltech.edu", null], ["Tim Baker", "tbbaker.png", ["Graduate Student", "KIRC 4088"], "tbbaker@uwm.edu", null], ["Leith Benali", "klbenali.png", ["Graduate Student"], "klbenali@uwm.edu", null], ["Patrick Brady", "prbrady.png", ["Director & Distinguished Professor", "KIRC 4160", "414-229-6508"], "prbrady@uwm.edu", "http://people.uwm.edu/prbrady"], ["Diana Brito", "dgbrito.png", ["Administrative Assistant", "KIRC 4060"], "dgbrito@uwm.edu", null], ["Patrick Brockill", "brockill.png", ["Assoc. Scientist", "KIRC 4060"], "brockill@uwm.edu", null], ["Philip Chang", "chang65.png", ["Professor", "KIRC 4180", "414-229-2590"], "chang65@uwm.edu", "https://sites.uwm.edu/chang65/members/"], ["Yu-Kuang (Cory) Chu", "chu3.png", ["Graduate Student", "KIRC 4088"], "chu3@uwm.edu", "https://www.gwlab.page/"], ["Jean Creighton", "jcreight.png", ["Director of UWM Planetarium", "Physics 150", "414-229-4961"], "jcreight@uwm.edu", null], ["Jolien Creighton", "jolien.png", ["Professor", "KIRC 4077", "414-229-2907"], "jolien@gravity.phys.uwm.edu", null], ["Dawn Erb", "erbd.png", ["Professor", "KIRC 4087", "414-229-3654"], "erbd@uwm.edu", "http://www.cgca.uwm.edu/~dawn/"], ["John Friedman", "friedman.png", ["Distinguished Professor (Emeritus)", "KIRC 4089", "414-229-4476"], "friedman@uwm.edu", null], ["Raghav Girgaonkar", "raghav.png", ["Graduate Student", "KIRC 4064"], "raghav@uwm.edu", null], ["Pratyasha Gitika", "gitika.png", ["Postdoc", "KIRC 4056"], "gitika@uwm.edu", null], ["Tai Jespersen", "jespers5.png", ["Graduate Student"], "jespers5@uwm.edu", null], ["David Kaplan", "kaplan.png", ["Professor", "KIRC 4075", "414-229-4971"], "kaplan@uwm.edu", "http://www.cgca.uwm.edu/~kaplan/"], ["Aishani Majumder", "aishani.png", ["Graduate Student", "KIRC 4064"], "aishani@uwm.edu", null], ["Michael Manske", "michael.manske.png", ["Assoc. Scientist", "KIRC 4198"], "michael.manske@ligo.org", null], ["Heidi Matera", "matera.png", ["Asst. Director", "KIRC 4096", "414-229-4960"], "matera@uwm.edu", null], ["Lia Medeiros", "lia.png", ["Assistant Professor", "KIRC 4170"], "lia@ias.edu", "https://www.liamedeiros.com"], ["Adam Mercer", "mercer.png", ["Assoc. Scientist", "414-229-4958"], "mercer@uwm.edu", null], ["Cody Messick", "messick.png", ["Research Asst. Professor"], "messick@uwm.edu", null], ["Caleb Ogle", "cbogle.png", ["Graduate Student"], "cbogle@uwm.edu", null], ["Joseph David Quinn-Vitabile", "quinnvi2.png", ["Graduate Student"], "quinnvi2@uwm.edu", null], ["Maria Alessandra Papa", "papa.png", ["Senior Scientist (Adjunct)"], "papa@gravity.phys.uwm.edu", null], ["Leonard Parker", "leonard.png", ["Distinguished Professor (Emeritus)", "KIRC 4097", "414-229-6437"], "leonard@uwm.edu", null], ["Brandon Piotrzkowski", "piotrzk3.png", ["Scientist", "KIRC 4088"], "piotrzk3@uwm.edu", null], ["Aditya Ramdasi", "aramdasi.png", ["Graduate Student"], "aramdasi@uwm.edu", null], ["Tamal RoyChowdhury", "tamal.png", ["Graduate Student", "KIRC 4088"], "tamal@uwm.edu", null], ["León Salas", "sosapant.png", ["Postdoc", "KIRC 4192"], "sosapant@uwm.edu", null], ["Casey Sloan", "sloanc.png", ["Administrative Specialist", "KIRC 4074"], "sloanc@uwm.edu", null], ["Jun Tian (田俊)", "tian5.png", ["Postdoc", "KIRC 4078"], "tian5@uwm.edu", null], ["Sarah Vigeland", "vigeland.png", ["Associate Professor", "KIRC 4056", "414-229-2245"], "vigeland@uwm.edu", "https://sites.uwm.edu/vigeland/"], ["Gayathri V.", "vivekana.png", ["Postdoc", "KIRC 4078"], "vivekana@uwm.edu", "https://gayathrigcc.github.io/gayathriv.github.io/"], ["Laila Vleeschower", "vleescho.png", ["Postdoc", "KIRC 4056"], "vleescho@uwm.edu", null], ["Alan Wiseman", "agw.png", ["Assoc. Professor", "KIRC 4186", "414-229-4079"], "agw@gravity.phys.uwm.edu", null], ["D. Maria Wysocki", "wysockid.png", ["Scientist"], "wysockid@uwm.edu", null], ["Simon, Man Chun Yeung", "yeungm.png", ["Graduate Student", "KIRC 4088"], "yeungm@uwm.edu", null]];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const avatar = (name, img, cls) => (!img || img === 'blank.png')
+  ? `<img class="avatar" alt="" data-name="${esc(name)}">`
+  : `<img class="avatar" src="assets/imgs/people/${esc(img)}" alt="" data-name="${esc(name)}" loading="lazy">`;
+
+const cat = r => /graduate student/i.test(r) ? 'grad'
+  : /administrative|asst\. director|planetarium/i.test(r) ? 'staff'
+  : /postdoc|scientist|research asst/i.test(r) ? 'res'
+  : /professor|director/i.test(r) ? 'fac' : 'res';
+let f = 'all';
+const list = document.getElementById('list'), q = document.getElementById('q');
+function render() {
+  const t = q.value.trim().toLowerCase();
+  const rows = people.filter(([n, , lines]) => (f === 'all' || cat(lines[0]) === f) && (!t || (n + ' ' + lines.join(' ')).toLowerCase().includes(t)));
+  list.innerHTML = rows.map(([n, img, lines, email, web]) => {
+    const [u, d] = (email || '').split('@');
+    return `<li class="person">${avatar(n, img)}<h3>${esc(n)}</h3><p class="role">${esc(lines[0] || '')}</p>
+      <p class="meta">${lines.slice(1).map(esc).join('<br>')}</p>
+      <div class="links">${email ? `<a class="mail" data-u="${esc(u)}" data-d="${esc(d)}" href="contact.html">Email</a>` : ''}${web ? `<a href="${esc(web)}">Website</a>` : ''}</div></li>`;
+  }).join('');
+  list.querySelectorAll('a.mail').forEach(window.cgcaMail);
+  list.querySelectorAll('img.avatar:not([src])').forEach(window.cgcaFixImg);
+  document.getElementById('none').hidden = rows.length > 0;
+  document.getElementById('count').textContent = rows.length + (rows.length === 1 ? ' person' : ' people');
+}
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  f = b.dataset.f; document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  render();
+}));
+q.addEventListener('input', render);
+render();
+}
+</script>
+</body>
+</html>

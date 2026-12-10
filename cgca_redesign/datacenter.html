@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Center | Leonard E. Parker Center for Gravitation, Cosmology &amp; Astrophysics</title>
+<meta name="claude:search" content="Page of a university astrophysics research centre website with a dark header band and clean cards. Describes the centre’s Nemo computing cluster: its specifications, location and funding.">
+<meta name="description" content="Nemo, the CGCA compute cluster for gravitational-wave data analysis at UW-Milwaukee.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/cgca.css">
+<link rel="icon" href="assets/imgs/logos/cgca-logo.png">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/imgs/logos/cgca-logo-rev.png" alt=""><span>Center for Gravitation, Cosmology &amp; Astrophysics</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <ul class="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><button aria-expanded="false">About Us</button><ul class="drop">
+        <li><a href="antiharassment.html">Anti-Harassment Policy</a></li><li><a href="visitors.html">For visitors</a></li><li><a href="positions.html">Positions</a></li><li><a href="contact.html">Contact us</a></li></ul></li>
+      <li><button aria-expanded="false">People</button><ul class="drop">
+        <li><a href="people.html">Members</a></li><li><a href="faculty.html">Faculty</a></li><li><a href="directory.html">Directory</a></li><li><a href="former_members.html">Former members</a></li></ul></li>
+      <li><button aria-expanded="false">News &amp; Events</button><ul class="drop">
+        <li><a href="seminars.html">Seminars</a></li><li><a href="news.html">Recent news</a></li><li><a href="meetings.html">Meetings</a></li></ul></li>
+      <li><button aria-expanded="false" aria-current="page">Research</button><ul class="drop">
+        <li><a href="research.html">Overview</a></li><li><a href="publications.html">Publications</a></li><li><a href="books.html">Books</a></li><li><a href="datacenter.html" aria-current="page">Data Center</a></li><li><a href="students.html">For Students</a></li></ul></li>
+      <li><button aria-expanded="false">Internal</button><ul class="drop">
+        <li><a href="https://uwm.edu/physics/contact-us/conference-room-reqest/">Conference Room Request</a></li><li><a href="https://panthers.sharepoint.com/sites/PhysicsAstronomyTrainingandDocumentation">Physics &amp; Astronomy Training and Documentation</a></li></ul></li>
+      <li><button aria-expanded="false">For the Public</button><ul class="drop">
+        <li><a href="public.html">Overview</a></li><li><a href="astronomyclub.html">Astronomy Club / STARS@UWM</a></li><li><a href="maker.html">MakerFaire Milwaukee</a></li><li><a href="http://coffee.cgca.uwm.edu/">CoffeeShop Astrophysics</a></li><li><a href="http://uwm.edu/planetarium/">Manfred Olson Planetarium</a></li><li><a href="http://pulsarsearchcollaboratory.com/home/about/">Pulsar Search Collaboratory</a></li><li><a href="http://einstein.phys.uwm.edu/">Einstein@Home</a></li></ul></li>
+    </ul>
+    <div class="nav-extra">
+      <a class="fb" href="https://www.facebook.com/UWMCGCA" aria-label="CGCA on Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3h2v11h4V11h2.7l.3-3h-3z"/></svg></a>
+      <a class="btn gold gift" href="https://www.givecampus.com/campaigns/56011/donations/new?designation=leonardeparkercenterforgravitationcosmologyandastrophysicsfund&amp;a=10494202">Make a Gift</a>
+    </div>
+  </div>
+</header>
+
+<section class="phead"><div class="wrap">
+  <p class="kicker">Research</p>
+  <h1>Data Center</h1>
+  <p class="lead">The Center for Gravitation, Cosmology and Astrophysics has its own compute cluster purpose-built to search for gravitational-wave signals in large astronomical data sets.</p>
+</div></section>
+<style>
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:8px 0 28px}
+.specs .card b{display:block;font:700 clamp(28px,3vw,38px)/1.1 var(--head);font-stretch:112%;color:var(--gold-ink)}
+.specs .card span{color:var(--muted);font-size:15px}
+.dc-figs{display:grid;gap:16px}.dc-figs img{width:100%;border-radius:12px;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:600px){.specs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="page"><div class="wrap split">
+<div class="prose">
+<p>The cluster, called Nemo, is in a data center on the first floor of the KIRC Building on the University of Wisconsin-Milwaukee campus. This facility was built and is operated by the LIGO Scientific Collaboration group at UW-Milwaukee. Nemo is used for development and production data analysis by members of the LIGO-Virgo Collaboration.</p>
+<h2>Specifications</h2>
+<div class="specs"><div class="card"><b>2280</b><span>processor cores</span></div><div class="card"><b>220</b><span>teraFLOPS peak theoretical performance</span></div><div class="card"><b>675 TB</b><span>storage on a Ceph file system</span></div></div>
+<ul>
+<li>95 nodes with 24 Intel Xeon Gold 6136 cores running at 3.0 GHz and 192 GB of RAM. Deployed in Summer 2018.</li>
+<li>675 TBytes of storage using a Ceph file system.</li>
+<li>The system is networked with 10 Gb/s ethernet LAN switches.</li>
+</ul>
+<h2>Funding</h2>
+<p>Nemo was funded on September 15, 2016 by a <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=1626190&amp;HistoricalAwards=false">Major Research Instrumentation grant</a> from the National Science Foundation ($874,669) and by matching funds from UW-Milwaukee ($374,852). UW-Milwaukee also provided the space for the data center.</p>
+</div>
+<aside class="dc-figs">
+<img src="assets/imgs/datacenter/bandwidth-close-up-computer-1148820.jpg" alt="Network cables in a server rack" loading="lazy">
+<img src="assets/imgs/datacenter/ai-codes-coding-97077.jpg" alt="Code on a computer screen" loading="lazy">
+</aside>
+</div></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><img src="assets/imgs/logos/cgca-logo-rev.png" alt=""><span>The Leonard E. Parker Center for Gravitation, Cosmology &amp; Astrophysics</span></a>
+      <p>The Center is supported by NASA, the National Science Foundation, the UW-Milwaukee College of Letters and Science, and the UW-Milwaukee Graduate School.</p>
+    </div>
+    <div><h3>Contact</h3><ul><li><a href="mailto:cgca-info@uwm.edu">cgca-info@uwm.edu</a></li><li><a href="contact.html">Contact us</a></li><li><a href="visitors.html">For visitors</a></li><li><a href="https://www.facebook.com/UWMCGCA">Facebook</a></li></ul></div>
+    <div><h3>Explore</h3><ul><li><a href="research.html">Research</a></li><li><a href="people.html">People</a></li><li><a href="publications.html">Publications</a></li><li><a href="seminars.html">Seminars</a></li><li><a href="antiharassment.html">Anti-Harassment Policy</a></li></ul></div>
+    <div class="ack">
+      <a class="uwm" href="https://www.uwm.edu"><img src="assets/imgs/logos/uwm-logo-on-dark.png" alt="University of Wisconsin–Milwaukee" width="200" height="73"></a>
+      <p>We <a href="https://uwm.edu/eqi/about/land-acknowledgement/">acknowledge</a> in Milwaukee that we are on traditional Potawatomi, Ho-Chunk and Menominee homeland along the southwest shores of Michigami, North America’s largest system of freshwater lakes, where the Milwaukee, Menominee and Kinnickinnic rivers meet and the people of Wisconsin’s sovereign Anishinaabe, Ho-Chunk, Menominee, Oneida and Mohican nations remain present.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/cgca.js"></script>
+</body>
+</html>
