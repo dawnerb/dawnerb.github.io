@@ -5,9 +5,8 @@ name: Build site
 on:
   push:
     paths:
-      - "content/**"
+      - "content/**"          # pages, posts, positions, events, member lists
       - "build/**"
-      - "pages/**"            # one file per page
       - "_includes/**"        # shared head, header, menu and footer
   workflow_dispatch:
 

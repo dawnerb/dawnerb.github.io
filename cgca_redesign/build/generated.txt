@@ -15,6 +15,10 @@ books.html
 contact.html
 datacenter.html
 directory.html
+events/2018mwrm/index.html
+events/2019lvc/index.html
+events/2020lvc/index.html
+events/2021lvk/index.html
 faculty.html
 former_members.html
 index.html
@@ -23,6 +27,7 @@ meetings.html
 news.html
 people.html
 positions.html
+positions/2026-faculty/index.html
 public.html
 publications.html
 research.html

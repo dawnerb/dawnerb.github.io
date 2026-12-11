@@ -25,7 +25,7 @@ def post_pages(posts):
         body = p['body']
         if p.get('speaker'):
             src, name = p['speaker']
-            body = body.replace('{speaker}', f'<figure class="speaker"><img src="{src}" alt="{name}"><figcaption>{name}</figcaption></figure>')
+            body = body.replace('{{ speaker }}', f'<figure class="speaker"><img src="{src}" alt="{name}"><figcaption>{name}</figcaption></figure>')
         if ev:
             rsvp = ''
             if p.get('rsvp'):

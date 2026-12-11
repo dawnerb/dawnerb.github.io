@@ -1,0 +1,38 @@
+---
+title: Data Center
+menu: Research
+order: 40
+kicker: Research
+h1: Data Center
+lead: The Center for Gravitation, Cosmology and Astrophysics has its own compute cluster purpose-built to search for gravitational-wave signals in large astronomical data sets.
+description: Nemo, the CGCA compute cluster for gravitational-wave data analysis at UW-Milwaukee.
+search: Page of a university astrophysics research centre website with a dark header band and clean cards. Describes the centre’s Nemo computing cluster: its specifications, location and funding.
+---
+<style>
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:8px 0 28px}
+.specs .card b{display:block;font:700 clamp(28px,3vw,38px)/1.1 var(--head);font-stretch:112%;color:var(--gold-ink)}
+.specs .card span{color:var(--muted);font-size:15px}
+.dc-figs{display:grid;gap:16px}.dc-figs img{width:100%;border-radius:12px;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:600px){.specs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="page"><div class="wrap split">
+<div class="prose">
+<p>The cluster, called Nemo, is in a data center on the first floor of the KIRC Building on the University of Wisconsin-Milwaukee campus. This facility was built and is operated by the LIGO Scientific Collaboration group at UW-Milwaukee. Nemo is used for development and production data analysis by members of the LIGO-Virgo Collaboration.</p>
+<h2>Specifications</h2>
+<div class="specs">
+<div class="card"><b>2280</b><span>processor cores</span></div>
+<div class="card"><b>220</b><span>teraFLOPS peak theoretical performance</span></div>
+<div class="card"><b>675 TB</b><span>storage on a Ceph file system</span></div></div>
+<ul>
+<li>95 nodes with 24 Intel Xeon Gold 6136 cores running at 3.0 GHz and 192 GB of RAM. Deployed in Summer 2018.</li>
+<li>675 TBytes of storage using a Ceph file system.</li>
+<li>The system is networked with 10 Gb/s ethernet LAN switches.</li>
+</ul>
+<h2>Funding</h2>
+<p>Nemo was funded on September 15, 2016 by a <a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1626190&amp;HistoricalAwards=false">Major Research Instrumentation grant</a> from the National Science Foundation ($874,669) and by matching funds from UW-Milwaukee ($374,852). UW-Milwaukee also provided the space for the data center.</p>
+</div>
+<aside class="dc-figs">
+<img src="assets/imgs/datacenter/bandwidth-close-up-computer-1148820.jpg" alt="Network cables in a server rack" loading="lazy">
+<img src="assets/imgs/datacenter/ai-codes-coding-97077.jpg" alt="Code on a computer screen" loading="lazy">
+</aside>
+</div></main>

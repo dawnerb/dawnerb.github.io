@@ -1,0 +1,91 @@
+---
+title: Directory
+menu: People
+order: 30
+kicker: People
+h1: Directory
+lead: Find members of the Center: titles, offices and e-mail addresses.
+description: Directory of CGCA members with titles, offices and e-mail addresses.
+search: Page of a university astrophysics research centre website with a dark header band and clean cards. A searchable, sortable table of the centre’s members with title, office and e-mail; it becomes a list of cards on phones.
+---
+<style>
+.dir{width:100%;border-collapse:collapse;font-size:16px}
+.dir th{text-align:left;font:600 14px var(--body);color:var(--muted);padding:0;border-bottom:2px solid var(--line)}
+.dir th button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:12px 14px;min-height:20px;width:100%;box-sizing:border-box}
+.dir th button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.dir th button::after{content:"↕";opacity:.35;font-size:12px}
+.dir th[aria-sort=ascending] button::after{content:"↑";opacity:1;color:var(--gold-ink)}
+.dir th[aria-sort=descending] button::after{content:"↓";opacity:1;color:var(--gold-ink)}
+.dir td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.dir tbody tr:hover{background:var(--paper)}
+.dir td:first-child{font-weight:650}
+.dir td.off{white-space:nowrap}
+.dir a{color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+.dir a:hover{color:var(--gold-ink)}
+.dir .none{color:var(--muted)}
+.dir-note{margin-top:22px;color:var(--muted);font-size:15px}.dir-note a{color:var(--gold-ink);font-weight:650}
+@media(max-width:700px){
+  .dir thead{display:none}
+  .dir tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+  .dir td{padding:0;border:0}
+  .dir td:first-child{grid-column:1/-1;font-size:17px}
+  .dir td.ttl{color:var(--muted)}
+  .dir td.off{text-align:right;color:var(--muted)}
+  .dir td.mail{grid-column:1/-1;font-size:15px}
+  .dir td.mail:empty{display:none}
+}
+</style>
+<main class="page"><div class="wrap">
+<div class="tools" role="search">
+<input id="dq" type="search" placeholder="Search by name, title, office or e-mail" aria-label="Search the directory">
+<span class="count" id="dcount" aria-live="polite"></span>
+</div>
+<table class="dir" id="dir">
+<thead><tr>
+<th scope="col" aria-sort="ascending" data-k="name"><button type="button">Name</button></th>
+<th scope="col" data-k="title"><button type="button">Title</button></th>
+<th scope="col" data-k="office"><button type="button">Office</button></th>
+<th scope="col" data-k="email"><button type="button">E-mail</button></th>
+</tr></thead>
+<tbody id="drows"><tr><td colspan="4" class="none">Loading the directory…</td></tr></tbody>
+</table>
+<p class="empty" id="dnone" hidden>No one matches that search.</p>
+<p class="dir-note">Photos and personal websites are on the <a href="people.html">Members</a> page. Offices are in the Kenwood Interdisciplinary Research Complex (KIRC) unless noted.</p>
+</div></main>
+
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tbody = document.getElementById('drows'), q = document.getElementById('dq');
+const heads = [...document.querySelectorAll('#dir th')];
+let people = [], key = 'name', dir = 1;
+const val = (p, k) => k === 'name' ? (p.last + ' ' + p.first) : (p[k] || '');
+function render() {
+  const t = q.value.trim().toLowerCase();
+  const rows = people.filter(p => !t || [p.first, p.last, p.title, p.office, p.email].join(' ').toLowerCase().includes(t))
+    .sort((a, b) => {
+      const A = val(a, key), B = val(b, key);
+      if (!A !== !B) return A ? -1 : 1;            // blanks last, whichever direction
+      return dir * A.localeCompare(B, 'en', {numeric: true, sensitivity: 'base'}) || val(a, 'name').localeCompare(val(b, 'name'));
+    });
+  tbody.innerHTML = rows.map(p => `<tr>
+    <td>${esc(p.first)} ${esc(p.last)}</td>
+    <td class="ttl">${esc(p.title)}</td>
+    <td class="off">${p.office ? esc(p.office) : '<span class="none">–</span>'}</td>
+    <td class="mail">${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}</td></tr>`).join('');
+  document.getElementById('dnone').hidden = rows.length > 0;
+  document.getElementById('dcount').textContent = rows.length + (rows.length === 1 ? ' person' : ' people');
+}
+heads.forEach(th => th.querySelector('button').addEventListener('click', () => {
+  const k = th.dataset.k; dir = (k === key) ? -dir : 1; key = k;
+  heads.forEach(h => h.removeAttribute('aria-sort'));
+  th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+  render();
+}));
+q.addEventListener('input', render);
+fetch('assets/data/directory.json', {cache: 'no-cache'})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { people = d.people || []; render(); })
+  .catch(() => { tbody.innerHTML = '<tr><td colspan="4" class="none">The directory couldn’t be loaded. <a href="https://docs.google.com/spreadsheet/pub?key=0ApefS6gp5sU-dE9OY2l1MFFXQzBUUU5YWDk2S3RTZ0E&amp;single=true&amp;gid=2&amp;output=html">View it on Google Sheets</a>.</td></tr>'; });
+}
+</script>

@@ -213,3 +213,11 @@ table.sched td:first-child{white-space:nowrap;font-weight:650;width:9em}
 @media (max-width:860px){.post .aside{order:-1}.poster{max-width:420px}}
 @media (max-width:600px){.speaker{float:none;width:160px;margin:0 auto 16px}.pager{grid-template-columns:minmax(0,1fr)}.pager .next{text-align:left}.pager .all{justify-self:start}
 table.sched td:first-child{white-space:normal;width:auto}}
+
+/* Position and meeting pages */
+.details > .btn{width:100%;justify-content:center}
+.notice{background:var(--paper);border-left:4px solid var(--gold);border-radius:8px;padding:14px 18px;margin:0 0 16px}
+.notice p{margin:0}.notice p+p{margin-top:10px}
+.notice.alert{border-left-color:#c8402f}
+.aside .toc{list-style:none;margin:0;padding:0}.aside .toc li{margin:6px 0}
+.prose ul ul{margin-top:4px}

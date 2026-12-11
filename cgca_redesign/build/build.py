@@ -2,29 +2,33 @@
 """
 Builds the CGCA website. Run from anywhere:  python3 build/build.py
 
-Reads:   pages/*.html                 one file per page: a short settings block, then the page's HTML
+Reads:   content/pages/*.html         one file per page: a short settings block, then the page's HTML
          _includes/head.html          start of every page (fonts, stylesheet, icon)
          _includes/header.html        site header; the menu is built into it
          _includes/footer.html        site footer
          _includes/menu.txt           menu sections, their order, and links to other sites
-         content/                     members, former members, news and events (see build/blocks.py)
-Writes:  one .html file per page at the top of the site (pages/visitors.html -> visitors.html),
-         plus the news and event pages from content/posts.py (e.g. 2026/09/10/public-talk.html).
-         Pages whose file was removed from pages/ are deleted (tracked in build/generated.txt).
+         content/posts/*.html         one file per news story or public event: settings, then the article
+         content/positions/*.html     one file per job advertisement
+         content/events/*.html        one file per meeting or conference the Center hosted
+         content/*.csv                members and former members (see build/blocks.py)
+Writes:  content/pages/visitors.html             -> visitors.html
+         content/posts/2026-09-10-public-talk.html -> 2026/09/10/public-talk.html
+         content/positions/2026-faculty.html       -> positions/2026-faculty/index.html  (address /positions/2026-faculty/)
+         content/events/2018mwrm.html              -> events/2018mwrm/index.html         (address /events/2018mwrm/)
+         Pages whose source file was removed are deleted (tracked in build/generated.txt).
 """
 import glob, html, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, 'build'), os.path.join(ROOT, 'content')]
-from blocks import BLOCKS, POSTS  # noqa: E402
+from sources import BuildError, parse_file, rel  # noqa: E402
+from blocks import BLOCKS, posts  # noqa: E402
 from post_page import post_pages  # noqa: E402
+from item_pages import event_pages, position_pages  # noqa: E402
+from sources import load_events, load_positions  # noqa: E402
 
 SITE = 'Leonard E. Parker Center for Gravitation, Cosmology & Astrophysics'
 MANIFEST = os.path.join(ROOT, 'build', 'generated.txt')
-
-
-class BuildError(Exception):
-    pass
 
 
 def read(path):
@@ -46,31 +50,12 @@ def fill(template, values):
 # ------------------------------------------------------------------ page files
 
 def parse_page(path):
-    """Split a page file into its settings (the block between --- lines) and its HTML."""
-    text = read(path)
-    m = re.match(r'---[ \t]*\n(.*?)\n---[ \t]*\n', text, flags=re.S)
-    if not m:
-        raise BuildError(f'{rel(path)}: the file must start with a settings block between two "---" lines')
-    meta, key = {}, None
-    for n, line in enumerate(m.group(1).split('\n'), 2):
-        if not line.strip() or line.lstrip().startswith('#'):
-            continue
-        if line[0] in ' \t' and key:  # indented line continues the previous setting
-            meta[key] += ' ' + line.strip()
-            continue
-        if ':' not in line:
-            raise BuildError(f'{rel(path)} line {n}: expected "name: value", got {line!r}')
-        key, value = line.split(':', 1)
-        key = key.strip().lower()
-        meta[key] = value.strip()
+    meta, content = parse_file(path)
     meta['slug'] = os.path.splitext(os.path.basename(path))[0]
+    meta['file'] = rel(path)
     if not (meta.get('title') or meta.get('full_title')):
         raise BuildError(f'{rel(path)}: needs a "title:" setting')
-    return meta, text[m.end():]
-
-
-def rel(path):
-    return os.path.relpath(path, ROOT)
+    return meta, content
 
 
 # ------------------------------------------------------------------ menu
@@ -106,12 +91,12 @@ def build_menu(pages):
         if not sec:
             continue
         if sec.lower() not in sections:
-            raise BuildError(f'pages/{meta["slug"]}.html: menu section "{sec}" is not in _includes/menu.txt '
+            raise BuildError(f'content/pages/{meta["slug"]}.html: menu section "{sec}" is not in _includes/menu.txt '
                              f'(sections: {", ".join(n for k, n, _ in entries if k == "section")})')
         try:
             order = float(meta.get('order') or 1000)
         except ValueError:
-            raise BuildError(f'pages/{meta["slug"]}.html: order "{meta["order"]}" is not a number')
+            raise BuildError(f'content/pages/{meta["slug"]}.html: order "{meta["order"]}" is not a number')
         sections[sec.lower()].append((order, meta.get('menu_label') or meta.get('title'), meta['slug'] + '.html'))
     for items in sections.values():
         items.sort(key=lambda x: x[0])  # stable: equal numbers keep file/alphabetical order
@@ -143,7 +128,7 @@ def render(meta, content, menu):
     try:
         content = fill(content, {k: f() for k, f in BLOCKS.items() if '{{' in content and k in content})
     except Exception as e:
-        raise BuildError(f'pages/{meta["slug"]}.html: could not fill in a block ({e})')
+        raise BuildError(f'{meta.get("file", meta["slug"])}: could not fill in a block ({e})')
     title = meta.get('full_title') or f'{meta["title"]} | {SITE}'
     head = fill(include('head.html'), {
         'title': html.escape(title, quote=False),
@@ -181,9 +166,13 @@ def post_meta(p):
 
 
 def main():
-    pages = [parse_page(f) for f in sorted(glob.glob(os.path.join(ROOT, 'pages', '*.html')))]
+    pages = [parse_page(f) for f in sorted(glob.glob(os.path.join(ROOT, 'content', 'pages', '*.html')))]
     menu = build_menu(pages)
-    outputs = [(m, c, m['slug'] + '.html') for m, c in pages] + [post_meta(p) for p in post_pages(POSTS)]
+    by_slug = {m['slug']: m for m, _ in pages}
+    items = position_pages(load_positions()) + event_pages(load_events())
+    for meta, _, _ in items:  # list them in the menu section of their overview page (Positions, Meetings)
+        meta['menu'] = by_slug.get(meta.pop('section_of'), {}).get('menu')
+    outputs = ([(m, c, m['slug'] + '.html') for m, c in pages] + [post_meta(p) for p in post_pages(posts())] + items)
     written = []
     for meta, content, path in outputs:
         out = os.path.join(ROOT, path)
@@ -200,6 +189,10 @@ def main():
         if os.path.exists(os.path.join(ROOT, path)):
             os.remove(os.path.join(ROOT, path))
             print('removed', path)
+            d = os.path.dirname(os.path.join(ROOT, path))
+            while d != ROOT and os.path.isdir(d) and not os.listdir(d):  # tidy up empty date folders
+                os.rmdir(d)
+                d = os.path.dirname(d)
     with open(MANIFEST, 'w', encoding='utf-8') as f:
         f.write('# Pages written by build/build.py; used to delete pages whose source is removed. Don\'t edit.\n'
                 + '\n'.join(sorted(written)) + '\n')

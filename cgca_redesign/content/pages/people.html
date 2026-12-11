@@ -1,0 +1,62 @@
+---
+title: Members
+menu: People
+order: 10
+kicker: People
+h1: Members
+lead: The Center for Gravitation, Cosmology and Astrophysics includes <a href="faculty.html">faculty</a>, staff, graduate students, and undergraduates.
+description: Faculty, researchers, graduate students and staff of the CGCA at UW-Milwaukee, with offices and contact details.
+search: Page of a university astrophysics research centre website with a dark header band and clean cards. A searchable, filterable grid of the centre’s members with photos, roles, offices, phone numbers and email links.
+---
+<main class="page"><div class="wrap">
+<div class="tools" role="search">
+<input id="q" type="search" placeholder="Search by name or role" aria-label="Search members">
+<button class="chip" aria-pressed="true" data-f="all">Everyone</button>
+<button class="chip" aria-pressed="false" data-f="fac">Faculty</button>
+<button class="chip" aria-pressed="false" data-f="res">Researchers &amp; postdocs</button>
+<button class="chip" aria-pressed="false" data-f="grad">Graduate students</button>
+<button class="chip" aria-pressed="false" data-f="staff">Staff</button>
+<span class="count" id="count" aria-live="polite"></span>
+</div>
+<ul class="people" id="list"></ul>
+<p class="empty" id="none" hidden>No one matches that search.</p>
+<p style="margin-top:36px;color:var(--muted)">Looking for someone who has moved on? See <a href="former_members.html" style="color:var(--gold-ink);font-weight:650">former members</a>.</p>
+</div></main>
+
+<script>
+{
+const people = {{ members }};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const avatar = (name, img, cls) => (!img || img === 'blank.png')
+  ? `<img class="avatar" alt="" data-name="${esc(name)}">`
+  : `<img class="avatar" src="assets/imgs/people/${esc(img)}" alt="" data-name="${esc(name)}" loading="lazy">`;
+
+const cat = r => /graduate student/i.test(r) ? 'grad'
+  : /administrative|asst\. director|planetarium/i.test(r) ? 'staff'
+  : /postdoc|scientist|research asst/i.test(r) ? 'res'
+  : /professor|director/i.test(r) ? 'fac' : 'res';
+let f = 'all';
+const list = document.getElementById('list'), q = document.getElementById('q');
+function render() {
+  const t = q.value.trim().toLowerCase();
+  const rows = people.filter(([n, , lines]) => (f === 'all' || cat(lines[0]) === f) && (!t || (n + ' ' + lines.join(' ')).toLowerCase().includes(t)));
+  list.innerHTML = rows.map(([n, img, lines, email, web]) => {
+    const [u, d] = (email || '').split('@');
+    return `<li class="person">${avatar(n, img)}<h3>${esc(n)}</h3><p class="role">${esc(lines[0] || '')}</p>
+      <p class="meta">${lines.slice(1).map(esc).join('<br>')}</p>
+      <div class="links">${email ? `<a class="mail" data-u="${esc(u)}" data-d="${esc(d)}" href="contact.html">Email</a>` : ''}${web ? `<a href="${esc(web)}">Website</a>` : ''}</div></li>`;
+  }).join('');
+  list.querySelectorAll('a.mail').forEach(window.cgcaMail);
+  list.querySelectorAll('img.avatar:not([src])').forEach(window.cgcaFixImg);
+  document.getElementById('none').hidden = rows.length > 0;
+  document.getElementById('count').textContent = rows.length + (rows.length === 1 ? ' person' : ' people');
+}
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  f = b.dataset.f; document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  render();
+}));
+q.addEventListener('input', render);
+render();
+}
+</script>

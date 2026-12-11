@@ -1,5 +1,6 @@
 """
-Pieces of pages that are made from the files in content/. A page file in pages/ asks for one by writing its
+Pieces of pages made from the files in content/ (member lists, posts, positions, events). A page file in
+content/pages/ asks for one by writing its
 name in double braces, e.g. {{ members }}. To add a new kind of block, write a function here and list it in BLOCKS.
 """
 import csv, html, json, os, re, sys
@@ -7,8 +8,19 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'content')
-sys.path.insert(0, CONTENT)
-from posts import POSTS  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sources import load_events, load_positions, load_posts  # noqa: E402
+from item_pages import mail_link  # noqa: E402
+
+_posts = None
+
+
+def posts():
+    """Everything in content/posts/, newest first (read once)."""
+    global _posts
+    if _posts is None:
+        _posts = load_posts()
+    return _posts
 
 
 def read_csv(name):
@@ -45,9 +57,9 @@ def _event_day(p):
 
 
 def news_cards():
-    """One card per post in content/posts.py, newest first, for the News page."""
+    """One card per post in content/posts/, newest first, for the News page."""
     out = []
-    for i, p in enumerate(POSTS):
+    for i, p in enumerate(posts()):
         url, title = p['url'], p['title']
         img = (p.get('poster') or p['figure'][0]).split('assets/imgs/news/')[-1]
         ev = f'<p class="nevent">Event: {_event_day(p)}</p>' if p['kind'] == 'event' else ''
@@ -57,11 +69,35 @@ def news_cards():
 
 
 def cgca_talks():
-    """The Center's own public events from content/posts.py, as a JavaScript list for the home page."""
+    """The Center's own public events in content/posts/, as a JavaScript list for the home page."""
     rows = ',\n'.join('    ' + json.dumps({'date': p['event_date'], 'title': strip_tags(p['title']),
                                            'text': strip_tags(p['lead']), 'url': p['url']}, ensure_ascii=False)
-                      for p in POSTS if p['kind'] == 'event')
+                      for p in posts() if p['kind'] == 'event')
     return '[\n' + rows + '\n  ]'
 
 
-BLOCKS = {f.__name__: f for f in (members, former_members, news_cards, cgca_talks)}
+def open_positions():
+    """Open positions in content/positions/ (status: open), for the Positions page."""
+    rows = [p for p in load_positions() if p['status'] == 'open']
+    if not rows:
+        return '<p class="sem-empty">There are no open positions at the moment. Please check back later.</p>'
+    items = ''.join(f'<li><a href="positions/{p["slug"]}/"><b>{p["title"]}</b>'
+                    + (f'<span>Review of applications begins {p["selection_begins"]}</span>' if p.get('selection_begins') else '')
+                    + '</a></li>\n' for p in rows)
+    return f'<ul class="jobs">\n{items}</ul>'
+
+
+def meetings():
+    """Meetings in content/events/, most recent first, for the Meetings page."""
+    items = []
+    for e in load_events():
+        contact = mail_link(e['contact_email'], 'Contact organizers', 'mail btn line small') if e.get('contact_email') else ''
+        items.append(f'''<li>
+<div>
+<h2><a href="events/{e["slug"]}/">{e["title"]}</a></h2>
+<p>{e["dates"]}</p></div>
+<div class="actions"><a class="btn gold small" href="events/{e["slug"]}/">Meeting site</a>{contact}</div></li>''')
+    return '<ul class="mlist">\n' + '\n'.join(items) + '\n</ul>'
+
+
+BLOCKS = {f.__name__: f for f in (members, former_members, news_cards, cgca_talks, open_positions, meetings)}
