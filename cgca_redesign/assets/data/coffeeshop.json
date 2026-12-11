@@ -1,0 +1,66 @@
+{
+ "source": "https://coffee.cgca.uwm.edu/talks/",
+ "updated": "2026-12-11T09:36:08-06:00",
+ "events": [
+  {
+   "title": "The Big Bang: From Hot to Not",
+   "speakers": "Raghav Girgaonkar, Kyle Gourlie, George Kharchilava",
+   "venue": "Anodyne Coffee Shop (224 W Bruce St, Milwaukee)",
+   "venue_url": "https://maps.app.goo.gl/aQzRSpRRE9pNac1z9",
+   "start": "2026-12-05T13:00:00-06:00",
+   "description": "How the universe evolved from humble beginnings as a singularity with no place to go, to present day containing life after 13.8 billion years. Follow us on the journey where the universe goes down the path of dark energy domination parting ways from galaxy clusters. Who will win: gravity or dark energy?",
+   "video": "",
+   "parts": []
+  },
+  {
+   "title": "White Holes: Echoes of a Horizon",
+   "speakers": "Aditya Ramdasi, Avay Subedi",
+   "venue": "Anodyne Coffee Shop (224 W Bruce St, Milwaukee)",
+   "venue_url": "https://maps.app.goo.gl/aQzRSpRRE9pNac1z9",
+   "start": "2026-11-14T13:00:00-06:00",
+   "description": "What if falling into a black hole isn’t the end of the story? Einstein’s theory of gravity famously allows a dying star to collapse into a black hole: an inescapable, one-way trapdoor in our universe. We have now observed many such trapdoors. Less well known is that Einstein’s theory also predicts the existence of white holes: mysterious, never-observed counterparts to black holes, which you can leave but never enter. Join us on a journey through spacetime, where we’ll imagine falling into these strange objects and let Einstein’s theory draw maps that guide our fate. Along the way, we’ll learn how to read these maps (no math required) and meet the scientists who argued, erred, and changed their minds to draw them. After all, if we did fall into a black hole, what if one of these could show us a way out?",
+   "video": "https://youtu.be/U7qbeyEwiCc",
+   "parts": []
+  },
+  {
+   "title": "Lasers!",
+   "speakers": "Calvin Dear, Caleb Ogle, Jason Vazquez",
+   "venue": "Anodyne Coffee Shop (224 W Bruce St, Milwaukee)",
+   "venue_url": "https://maps.app.goo.gl/aQzRSpRRE9pNac1z9",
+   "start": "2026-10-17T13:00:00-05:00",
+   "description": "In fiction, we see lasers blow up planets in sci-fi tales or guard precious gems in spy movies. But over the last 60 years, lasers have become a real and important part of science, technology, and medicine. This includes physics, where lasers are used to study everything from black holes in the cosmos to particles on the quantum scale. But what even is a laser? In this talk, we’ll explore what a laser is, how they work, and how we use them to learn more about the universe around us.",
+   "video": "https://youtu.be/LgfN0NSk4kc",
+   "parts": []
+  },
+  {
+   "title": "Moons of the Solar System",
+   "speakers": "Leith Benali, Simon Tang, Laila Vleeschower",
+   "venue": "Anodyne Coffee Shop (224 W Bruce St, Milwaukee)",
+   "venue_url": "https://maps.app.goo.gl/aQzRSpRRE9pNac1z9",
+   "start": "2026-09-19T13:00:00-05:00",
+   "description": "The planets in our solar system are collectively home to hundreds of moons, ranging from irregular chunks of rock to entire worlds with vast oceans hidden beneath their surfaces. These diverse worlds offer some of the most fascinating environments in our solar system, and some may even have the conditions needed for life. Join us on a tour of these moons, from the volcanic surface of Io to the hidden ocean of Europa and beyond.",
+   "video": "https://youtu.be/_GjdJ0SLdJA",
+   "parts": []
+  },
+  {
+   "title": "Fiction as a Science Lab",
+   "speakers": "Aditya Ramdasi, Laila Vreeschower, Ingyin Khine",
+   "venue": "Anodyne Coffee Shop (224 W Bruce St, Milwaukee)",
+   "venue_url": "https://maps.app.goo.gl/aQzRSpRRE9pNac1z9",
+   "start": "2026-05-02T13:00:00-05:00",
+   "description": "Spaceships, wormholes, aliens, superintelligence, time travel - they are all familiar tropes in science fiction. But can these stories do more than just entertain us? In this talk, we explore science fiction as a shared laboratory: where stories run experiments and test ideas about intelligence, time, and the structure of reality. Reading fiction alongside contemporary physics, we’ll look at how careful speculation can expose hidden assumptions, generate sharp and productive questions, and potentially inspire the creation of new science as well! If imagination can function as a testing ground, can the next experiment begin from a story?",
+   "video": "https://www.youtube.com/watch?v=Hu2aEh0vPi0&t=5s",
+   "parts": []
+  },
+  {
+   "title": "What's it Like in Zero-g",
+   "speakers": "Dr. Amber Bakkum (University School of Milwaukee)",
+   "venue": "Anodyne Coffee Shop (224 W Bruce St, Milwaukee)",
+   "venue_url": "https://maps.app.goo.gl/aQzRSpRRE9pNac1z9",
+   "start": "2026-04-04T13:00:00-05:00",
+   "description": "Gravity is one of those things that we deal with regularly on Earth. We enjoy gravity on roller coasters but are annoyed with it when we’ve dropped our phone for the millionth time. What if we could just turn it off? In this talk, we’ll learn about ways we can simulate zero-g on Earth and several of the weird, least expected ways gravity shows up and what happens when we turn gravity “off”",
+   "video": "https://www.youtube.com/watch?v=JNtom6Hi64o",
+   "parts": []
+  }
+ ]
+}

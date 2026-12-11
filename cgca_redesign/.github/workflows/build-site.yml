@@ -1,0 +1,44 @@
+# Rebuilds the generated pages whenever someone changes the content files or page templates,
+# then commits the result. Lets maintainers update members, news and events from GitHub's web editor.
+name: Build site
+
+on:
+  push:
+    paths:
+      - "content/**"
+      - "build/**"
+      - "index.html"          # the shared header and footer are copied from here
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build pages
+        run: python build/build.py
+
+      - name: Commit generated pages if they changed
+        run: |
+          git add -A -- '*.html'
+          if git diff --cached --quiet; then
+            echo "Pages already up to date."
+          else
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Rebuild pages"
+            git push
+          fi
