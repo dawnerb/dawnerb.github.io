@@ -185,7 +185,7 @@ FAC = [
   '<a href="https://dawnerb.github.io/">Dawn Erb</a> studies the formation and evolution of galaxies in the early universe with large optical and infrared telescopes, with particular focus on low mass, low metallicity galaxies and the early stages of galaxy evolution. She conducts observations of the kinematics, chemical evolution and stellar populations of galaxies at high redshift, and of interactions between galaxies and their surrounding gas.'),
  ('Prof. David Kaplan','he/him/his','Kaplan.PJ_head.png','kaplan','uwm.edu',
   '<a href="https://dlakaplan.github.io/">David Kaplan</a>’s research concerns multi-wavelength (radio, infrared, optical, X-ray) observations of a variety of types of compact objects: neutron stars, white dwarfs, and black holes. He is working on detecting radio transients with the <a href="https://vast-survey.org">VAST</a> survey using the <a href="https://www.atnf.csiro.au/projects/askap/index.html">Australian Square Kilometre Array Pathfinder</a>, along with gravitational wave transients and new binaries with the <a href="http://ztf.caltech.edu">Zwicky Transient Facility</a>. He is a member of <a href="http://www.nanograv.org">NANOGrav</a> and a number of pulsar surveys.'),
- ('Asst. Prof. Lia Medeiros','she/her/hers','LiaMedeiros.jpg','lia','ias.edu',
+ ('Asst. Prof. Lia Medeiros','she/her/hers','LiaMedeiros.jpg','lia2','uwm.edu',
   '<a href="http://liamedeiros.com/">Lia Medeiros</a> is broadly interested in black holes, including accretion onto black holes (primarily through the development and analysis of simulations), testing fundamental physics with astrophysical black holes, and developing new machine-learning algorithms for data analysis and modeling. She is a member of the <a href="https://eventhorizontelescope.org/">Event Horizon Telescope Collaboration</a>, and some of her work is motivated by that project.'),
  ('Prof. Xavi Siemens (adjunct)','','siemens.jpg','siemens','uwm.edu',
   'Xavi Siemens is active in the <a href="http://www.nanograv.org">North American Nanohertz Observatory for Gravitational Waves</a> and the <a href="https://www.ligo.caltech.edu/">Laser Interferometer Gravitational-wave Observatory (LIGO) Collaboration</a>.'),
@@ -226,15 +226,86 @@ add(slug='faculty', section='People', title='Faculty', kicker='People',
          '\n</div>\n<h2 class="sub-h">Emeritus faculty</h2>\n<div class="facs">\n' + '\n'.join(fac_card(t) for t in EMER) + '\n</div>\n</div></main>')
 
 add(slug='directory', section='People', title='Directory', kicker='People',
-    h1='Directory', lead='Find members of the Center.',
-    desc='Directory of CGCA members.',
-    search=S + 'Embeds the centre’s member directory spreadsheet.',
-    css='.embed iframe{height:760px;background:#fff}',
+    h1='Directory', lead='Find members of the Center: titles, offices and e-mail addresses.',
+    desc='Directory of CGCA members with titles, offices and e-mail addresses.',
+    search=S + 'A searchable, sortable table of the centre’s members with title, office and e-mail; it becomes a list of cards on phones.',
+    css='''.dir{width:100%;border-collapse:collapse;font-size:16px}
+.dir th{text-align:left;font:600 14px var(--body);color:var(--muted);padding:0;border-bottom:2px solid var(--line)}
+.dir th button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:12px 14px;min-height:20px;width:100%;box-sizing:border-box}
+.dir th button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.dir th button::after{content:"↕";opacity:.35;font-size:12px}
+.dir th[aria-sort=ascending] button::after{content:"↑";opacity:1;color:var(--gold-ink)}
+.dir th[aria-sort=descending] button::after{content:"↓";opacity:1;color:var(--gold-ink)}
+.dir td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.dir tbody tr:hover{background:var(--paper)}
+.dir td:first-child{font-weight:650}
+.dir td.off{white-space:nowrap}
+.dir a{color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+.dir a:hover{color:var(--gold-ink)}
+.dir .none{color:var(--muted)}
+.dir-note{margin-top:22px;color:var(--muted);font-size:15px}.dir-note a{color:var(--gold-ink);font-weight:650}
+@media(max-width:700px){
+  .dir thead{display:none}
+  .dir tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+  .dir td{padding:0;border:0}
+  .dir td:first-child{grid-column:1/-1;font-size:17px}
+  .dir td.ttl{color:var(--muted)}
+  .dir td.off{text-align:right;color:var(--muted)}
+  .dir td.mail{grid-column:1/-1;font-size:15px}
+  .dir td.mail:empty{display:none}
+}''',
     body='''
 <main class="page"><div class="wrap">
-<div class="embed"><iframe src="https://docs.google.com/spreadsheet/pub?key=0ApefS6gp5sU-dE9OY2l1MFFXQzBUUU5YWDk2S3RTZ0E&amp;single=true&amp;gid=2&amp;output=html&amp;gridlines=false&amp;range=A2:F90&amp;chrome=false" title="CGCA member directory" loading="lazy"></iframe>
-<p class="alt">Can’t see the directory? <a href="https://docs.google.com/spreadsheet/pub?key=0ApefS6gp5sU-dE9OY2l1MFFXQzBUUU5YWDk2S3RTZ0E&amp;single=true&amp;gid=2&amp;output=html&amp;gridlines=false&amp;range=A2:F90&amp;chrome=false">Open it in a new window</a>, or browse <a href="people.html">member profiles</a>.</p></div>
-</div></main>''')
+<div class="tools" role="search">
+<input id="dq" type="search" placeholder="Search by name, title, office or e-mail" aria-label="Search the directory">
+<span class="count" id="dcount" aria-live="polite"></span>
+</div>
+<table class="dir" id="dir">
+<thead><tr>
+<th scope="col" aria-sort="ascending" data-k="name"><button type="button">Name</button></th>
+<th scope="col" data-k="title"><button type="button">Title</button></th>
+<th scope="col" data-k="office"><button type="button">Office</button></th>
+<th scope="col" data-k="email"><button type="button">E-mail</button></th>
+</tr></thead>
+<tbody id="drows"><tr><td colspan="4" class="none">Loading the directory…</td></tr></tbody>
+</table>
+<p class="empty" id="dnone" hidden>No one matches that search.</p>
+<p class="dir-note">Photos and personal websites are on the <a href="people.html">Members</a> page. Offices are in the Kenwood Interdisciplinary Research Complex (KIRC) unless noted.</p>
+</div></main>''',
+    js=r'''
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tbody = document.getElementById('drows'), q = document.getElementById('dq');
+const heads = [...document.querySelectorAll('#dir th')];
+let people = [], key = 'name', dir = 1;
+const val = (p, k) => k === 'name' ? (p.last + ' ' + p.first) : (p[k] || '');
+function render() {
+  const t = q.value.trim().toLowerCase();
+  const rows = people.filter(p => !t || [p.first, p.last, p.title, p.office, p.email].join(' ').toLowerCase().includes(t))
+    .sort((a, b) => {
+      const A = val(a, key), B = val(b, key);
+      if (!A !== !B) return A ? -1 : 1;            // blanks last, whichever direction
+      return dir * A.localeCompare(B, 'en', {numeric: true, sensitivity: 'base'}) || val(a, 'name').localeCompare(val(b, 'name'));
+    });
+  tbody.innerHTML = rows.map(p => `<tr>
+    <td>${esc(p.first)} ${esc(p.last)}</td>
+    <td class="ttl">${esc(p.title)}</td>
+    <td class="off">${p.office ? esc(p.office) : '<span class="none">–</span>'}</td>
+    <td class="mail">${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}</td></tr>`).join('');
+  document.getElementById('dnone').hidden = rows.length > 0;
+  document.getElementById('dcount').textContent = rows.length + (rows.length === 1 ? ' person' : ' people');
+}
+heads.forEach(th => th.querySelector('button').addEventListener('click', () => {
+  const k = th.dataset.k; dir = (k === key) ? -dir : 1; key = k;
+  heads.forEach(h => h.removeAttribute('aria-sort'));
+  th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+  render();
+}));
+q.addEventListener('input', render);
+fetch('assets/data/directory.json', {cache: 'no-cache'})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { people = d.people || []; render(); })
+  .catch(() => { tbody.innerHTML = '<tr><td colspan="4" class="none">The directory couldn’t be loaded. <a href="https://docs.google.com/spreadsheet/pub?key=0ApefS6gp5sU-dE9OY2l1MFFXQzBUUU5YWDk2S3RTZ0E&amp;single=true&amp;gid=2&amp;output=html">View it on Google Sheets</a>.</td></tr>'; });
+''')
 
 # Former members: edit content/former_members.csv
 FORMER = [[m['name'], m['photo'], m['role']] for m in read_csv('former_members.csv')]
@@ -341,13 +412,14 @@ add(slug='meetings', section='News &amp; Events', title='Meetings', kicker='News
 # ---------------------------------------------------------------- Research
 ADS_LIB = 'https://ui.adsabs.harvard.edu/public-libraries/rPiNON1ZQjawuMxyDLfKTA'
 add(slug='publications', section='Research', title='Publications', kicker='Research',
-    h1='Publications', lead=f'Papers by members of the Center from the past year, from our <a href="{ADS_LIB}">ADS library</a>.',
+    h1='Publications', lead=f'Papers by members of the Center, from our <a href="{ADS_LIB}">ADS library</a>.',
     desc='Publications by members of the CGCA at UW-Milwaukee from the past year.',
     search=S + 'Lists the past year of papers by centre members, grouped by month, with totals, a search box and a refereed-only filter; each paper links to ADS, arXiv and its DOI.',
     css='''.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:12px}
 .pstats .card b{display:block;font:700 clamp(30px,3.4vw,42px)/1.1 var(--head);font-stretch:112%}
 .pstats .card span{color:var(--muted);font-size:15px}
-.pmeta{color:var(--muted);font-size:15px;margin:0 0 32px}.pmeta a{color:var(--gold-ink);font-weight:650}
+.pmeta{color:var(--muted);font-size:15px;margin:0 0 40px}
+.psub{font-size:clamp(22px,2.4vw,28px);margin-bottom:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.psub span{font:600 15px var(--body);color:var(--muted)}.pmeta a{color:var(--gold-ink);font-weight:650}
 .pmonth{margin-bottom:36px}
 .pmonth h2{font-size:22px;padding-bottom:10px;border-bottom:2px solid var(--line);margin-bottom:6px;display:flex;align-items:baseline;gap:10px}
 .pmonth h2 span{font:600 14px var(--body);color:var(--muted)}
@@ -362,11 +434,12 @@ add(slug='publications', section='Research', title='Publications', kicker='Resea
     body=f'''
 <main class="page"><div class="wrap">
 <div class="pstats">
-<div class="card"><b id="s-count">–</b><span id="s-since">Papers in the past year</span></div>
-<div class="card"><b id="s-ref">–</b><span>Refereed papers</span></div>
-<div class="card" id="s-cite-card"><b id="s-cite">–</b><span>Citations to these papers so far</span></div>
+<div class="card"><b id="s-papers">–</b><span>Total papers</span></div>
+<div class="card"><b id="s-cites">–</b><span>Total citations</span></div>
+<div class="card"><b id="s-h">–</b><span>H-index</span></div>
 </div>
-<p class="pmeta"><span id="s-updated"></span> All papers by CGCA members are collected in our <a href="{ADS_LIB}">ADS library</a>.</p>
+<p class="pmeta">Totals for all papers in our <a href="{ADS_LIB}">ADS library</a>, from ADS. <span id="s-updated"></span></p>
+<h2 class="psub">Papers from the past 12 months <span id="s-count"></span></h2>
 <div class="tools" role="search">
 <input id="pq" type="search" placeholder="Search titles, authors, journals" aria-label="Search publications">
 <button class="chip" id="pref" aria-pressed="false">Refereed only</button>
@@ -390,10 +463,10 @@ add(slug='books', section='Research', title='Books', kicker='Research',
 @media(max-width:700px){.book{grid-template-columns:minmax(0,1fr)}.book .cover{max-width:200px}}''',
     body='<main class="page"><div class="wrap books">\n' +
     book('gwpa','Gravitational-Wave Physics and Astronomy','creighton_book.jpg','http://www.wiley.com/WileyCDA/WileyTitle/productCd-352740886X,descCd-description.html',
-         mail('jolien','uwm.edu','Jolien Creighton','') + ' and ' + mail('warren','uwm.edu','Warren Anderson',''),
+         mail('jolien','uwm.edu','Jolien Creighton','') + ' and ' + mail('anders15','uwm.edu','Warren Anderson',''),
          'Wiley, November 2011','ISBN 978-3-527-40886-3',
          '<p>The most up-to-date, one-stop reference combines coverage of both theory and observational techniques, with introductory sections to bring all readers up to the same level. Written by outstanding researchers directly involved with the scientific program of the Laser Interferometer Gravitational-Wave Observatory (LIGO), the book begins with a brief review of general relativity before going on to describe the physics of gravitational waves and the astrophysical sources of gravitational radiation. Further sections cover gravitational wave detectors, data analysis, and the outlook of gravitational wave astronomy and astrophysics.</p>',
-         '<p>Jolien D. E. Creighton is an Associate Professor of Physics at the University of Wisconsin-Milwaukee and a member of the LIGO Scientific Collaboration, which he joined in 1998. He received his doctoral degree at the University of Waterloo where he studied the thermodynamical properties of black holes.</p><p>Warren G. Anderson is a scientist at the University of Wisconsin-Milwaukee and a member of the LIGO Scientific Collaboration, which he joined in 1998. He received his doctorate at the University of Alberta under Werner Israel, where he worked on Black Hole physics, and has also held a tenure track position at The University of Texas at Brownsville. He also received Master’s degrees in Medical Physics (University of Alberta) and Applied Mathematics (University of Waterloo).</p>') + '\n' +
+         '<p>Jolien D. E. Creighton is a Professor of Physics at the University of Wisconsin-Milwaukee and a member of the LIGO Scientific Collaboration, which he joined in 1998. He received his doctoral degree at the University of Waterloo where he studied the thermodynamical properties of black holes.</p><p>Warren G. Anderson is a scientist at the University of Wisconsin-Milwaukee and a member of the LIGO Scientific Collaboration, which he joined in 1998. He received his doctorate at the University of Alberta under Werner Israel, where he worked on Black Hole physics, and has also held a tenure track position at The University of Texas at Brownsville. He also received Master’s degrees in Medical Physics (University of Alberta) and Applied Mathematics (University of Waterloo).</p>') + '\n' +
     book('qft','Quantum Field Theory in Curved Spacetime','parker_book.jpg','http://www.cambridge.org/uk/catalogue/catalogue.asp?isbn=9780521877879',
          mail('leonard','uwm.edu','Leonard Parker','') + ' and David Toms',
          'Cambridge University Press, August 2009','ISBN-13 9780521877879',
@@ -440,7 +513,7 @@ add(slug='students', section='Research', title='For Students', kicker='Research'
 <main class="page"><div class="wrap split">
 <div class="prose">
 <p>Graduate students in the CGCA conduct research with any of the current <a href="faculty.html">faculty members</a>, and go on to national and international postdoctoral positions, faculty positions, and jobs in industry.</p>
-<p>Students are admitted to the UWM <a href="https://uwm.edu/physics/">Department of Physics</a> PhD program, and take specialized courses in astrophysics in addition to the core physics program. Please see the <a href="https://uwm.edu/physics/students/graduate/">Department of Physics Graduate Program</a> for detailed information and application instructions.</p>
+<p>Students are admitted to the UWM <a href="https://uwm.edu/physics/">Department of Physics &amp; Astronomy</a> PhD program, and take specialized courses in astrophysics in addition to the core physics program. Please see the <a href="https://uwm.edu/physics/students/graduate/">Department of Physics &amp; Astronomy Graduate Program</a> for detailed information and application instructions.</p>
 <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px"><a class="btn gold" href="https://uwm.edu/physics/students/graduate/">Graduate program &amp; how to apply</a><a class="btn line" href="research.html">Explore our research</a></p>
 </div>
 <figure><img src="assets/imgs/dan-murray-seminar.jpg" alt="Graduate student Dan Murray presenting at a seminar" style="border-radius:12px;width:100%"><figcaption>UWM graduate student Dan Murray presents his thesis research at a CGCA seminar</figcaption></figure>

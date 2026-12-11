@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
 Refresh assets/data/publications.json with the last 12 months of papers in the CGCA ADS library
-(https://ui.adsabs.harvard.edu/public-libraries/rPiNON1ZQjawuMxyDLfKTA).
+(https://ui.adsabs.harvard.edu/public-libraries/rPiNON1ZQjawuMxyDLfKTA), plus totals for the whole library
+(papers, citations, h-index) from the ADS metrics service.
 
 Needs an ADS API token (free: ADS account -> Settings -> API Token) in the ADS_API_TOKEN
 environment variable; on GitHub it comes from the repository secret of the same name.
 
 Runs daily via .github/workflows/update-events.yml (the "Update site data" workflow), or by hand:
     ADS_API_TOKEN=... python3 tools/update_publications.py
-    python3 tools/update_publications.py response.json   # parse a saved ADS search response (testing)
+    python3 tools/update_publications.py response.json [metrics.json]   # saved ADS responses (testing)
 """
 import json, os, sys, urllib.parse, urllib.request
 from datetime import date, datetime, timezone
@@ -50,6 +51,31 @@ def fetch(token):
             return docs
 
 
+def library_bibcodes(token):
+    """Every bibcode in the library (all years)."""
+    params = {"q": f"docs(library/{LIBRARY_ID})", "fl": "bibcode", "rows": 2000, "start": 0}
+    codes = []
+    while True:
+        res = call(f"{API}/search/query?{urllib.parse.urlencode(params)}", token)["response"]
+        codes += [d["bibcode"] for d in res["docs"]]
+        params["start"] += len(res["docs"])
+        if not res["docs"] or params["start"] >= res["numFound"]:
+            return codes
+
+
+def library_metrics(token):
+    """ADS metrics for the whole library: the same numbers as the library's Metrics page on ADS."""
+    body = json.dumps({"bibcodes": library_bibcodes(token), "types": ["basic", "citations", "indicators"]}).encode()
+    return call(f"{API}/metrics", token, data=body, content_type="application/json")
+
+
+def summarise(m):
+    basic, cites, ind = m.get("basic stats", {}), m.get("citation stats", {}), m.get("indicators", {})
+    return {"papers": basic.get("number of papers"),
+            "citations": cites.get("total number of citations"),
+            "h_index": ind.get("h")}
+
+
 def author_list(authors):
     last = [a.split(",")[0].strip() for a in authors or []]
     if not last:
@@ -80,14 +106,21 @@ def tidy(d):
     }
 
 
-def main(source=None):
+def main(source=None, metrics_source=None):
+    totals = None
     if source:
         docs = json.load(open(source))["response"]["docs"]
+        if metrics_source:
+            totals = summarise(json.load(open(metrics_source)))
     else:
         token = os.environ.get("ADS_API_TOKEN", "").strip()
         if not token:
             sys.exit("ADS_API_TOKEN is not set; skipping publications.")
         docs = fetch(token)
+        try:
+            totals = summarise(library_metrics(token))
+        except Exception as e:  # keep the last known totals rather than fail the whole update
+            print(f"warning: could not get library metrics ({e}); keeping the previous totals")
     papers = [tidy(d) for d in docs]
     if not papers:
         sys.exit("ADS returned no papers; leaving publications.json untouched.")
@@ -96,6 +129,13 @@ def main(source=None):
             "citations": sum(p["citations"] or 0 for p in papers), "papers": papers}
     try:
         old = json.load(open(OUT))
+    except (OSError, ValueError):
+        old = {}
+    if totals and all(v is not None for v in totals.values()):
+        data["library_totals"] = totals
+    elif old.get("library_totals"):
+        data["library_totals"] = old["library_totals"]
+    try:
         if {k: v for k, v in old.items() if k != "updated"} == data:
             print(f"no change ({len(papers)} papers)")
             return
@@ -110,4 +150,4 @@ def main(source=None):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    main(*(sys.argv[1:3]))

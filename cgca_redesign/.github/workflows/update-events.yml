@@ -2,6 +2,7 @@
 #   hourly: assets/data/seminars.json     <- CGCA seminar Google Calendar   (tools/update_seminars.py)
 #           assets/data/astroclub.json    <- Astronomy Club Google Calendar (tools/update_seminars.py --calendar …)
 #           assets/data/coffeeshop.json   <- coffee.cgca.uwm.edu/talks/     (tools/update_coffeeshop.py)
+#           assets/data/directory.json    <- "Published Roster" Google Sheet (tools/update_directory.py)
 #   daily:  assets/data/publications.json <- CGCA ADS library, past year    (tools/update_publications.py)
 #           needs the repository secret ADS_API_TOKEN (Settings > Secrets and variables > Actions)
 name: Update site data
@@ -51,6 +52,11 @@ jobs:
         continue-on-error: true
         run: python tools/update_coffeeshop.py
 
+      - name: Directory (published roster sheet)
+        id: directory
+        continue-on-error: true
+        run: python tools/update_directory.py
+
       - name: Publications (ADS library, past year)
         id: publications
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 9 * * *'
@@ -74,7 +80,7 @@ jobs:
       # Show the run as failed (so GitHub emails you) if either source couldn't be read,
       # after committing whatever did update.
       - name: Report failures
-        if: steps.seminars.outcome == 'failure' || steps.astroclub.outcome == 'failure' || steps.coffeeshop.outcome == 'failure' || steps.publications.outcome == 'failure'
+        if: steps.seminars.outcome == 'failure' || steps.astroclub.outcome == 'failure' || steps.coffeeshop.outcome == 'failure' || steps.directory.outcome == 'failure' || steps.publications.outcome == 'failure'
         run: |
-          echo "Seminars: ${{ steps.seminars.outcome }}, Astronomy Club: ${{ steps.astroclub.outcome }}, Coffeeshop: ${{ steps.coffeeshop.outcome }}, Publications: ${{ steps.publications.outcome }}"
+          echo "Seminars: ${{ steps.seminars.outcome }}, Astronomy Club: ${{ steps.astroclub.outcome }}, Coffeeshop: ${{ steps.coffeeshop.outcome }}, Directory: ${{ steps.directory.outcome }}, Publications: ${{ steps.publications.outcome }}"
           exit 1

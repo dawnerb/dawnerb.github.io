@@ -1,4 +1,4 @@
-// Publications page: the last 12 months of the CGCA ADS library, from assets/data/publications.json
+// Publications page: library-wide totals and the last 12 months of the CGCA ADS library, from assets/data/publications.json
 // (refreshed daily by tools/update_publications.py). Grouped by month, with search and a refereed-only filter.
 {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -41,10 +41,10 @@
     .then(d => {
       papers = d.papers || [];
       const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      set('s-count', papers.length.toLocaleString('en-US'));
-      set('s-ref', (d.refereed ?? papers.filter(p => p.refereed).length).toLocaleString('en-US'));
-      if (d.citations) set('s-cite', d.citations.toLocaleString('en-US')); else document.getElementById('s-cite-card')?.remove();
-      if (d.since) set('s-since', 'Published since ' + monthLabel(d.since));
+      const fmtN = v => (v ?? null) === null ? '–' : Number(v).toLocaleString('en-US');
+      const tot = d.library_totals || {};
+      set('s-papers', fmtN(tot.papers)); set('s-cites', fmtN(tot.citations)); set('s-h', fmtN(tot.h_index));
+      set('s-count', `(${papers.length.toLocaleString('en-US')}${d.since ? ', since ' + monthLabel(d.since) : ''})`);
       if (d.updated) set('s-updated', 'Last updated ' + new Date(d.updated + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.');
       render();
     })

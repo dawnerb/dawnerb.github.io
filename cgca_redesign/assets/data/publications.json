@@ -160,5 +160,10 @@
    "citations": null
   }
  ],
- "updated": "2026-12-11"
+ "library_totals": {
+  "papers": 1631,
+  "citations": 73122,
+  "h_index": 193
+ },
+ "updated": "2026-12-10"
 }

@@ -8,6 +8,7 @@ Most pages are **generated** from a handful of content files by a short Python s
 
 - [How the site is organised](#how-the-site-is-organised)
 - [Automatic updates (GitHub Actions)](#automatic-updates-github-actions)
+  - [Publications and ADS metrics](#publications-and-ads-metrics)
 - [Common tasks](#common-tasks)
   - [Add, change or remove a member](#add-change-or-remove-a-member)
   - [Add a public event or a news story](#add-a-public-event-or-a-news-story)
@@ -66,7 +67,7 @@ Each one only commits when something actually changed.
 
 | Workflow | File | When it runs | What it does |
 |---|---|---|---|
-| **Update site data** | `.github/workflows/update-events.yml` | Every hour (publications: once a day) | Refreshes the data files the pages read: seminars, Astronomy Club meetings, Coffeeshop Astrophysics talks and publications. |
+| **Update site data** | `.github/workflows/update-events.yml` | Every hour (publications: once a day) | Refreshes the data files the pages read: seminars, Astronomy Club meetings, Coffeeshop Astrophysics talks, the directory and publications. |
 | **Build site** | `.github/workflows/build-site.yml` | Whenever `content/`, `build/` or `index.html` changes | Runs `build/build.py` and commits the regenerated pages. |
 | **Check links** | `.github/workflows/check-links.yml` | 1st of each month | Tests every link on the site and opens a GitHub issue listing any that are broken. |
 
@@ -77,7 +78,8 @@ Each one only commits when something actually changed.
 | Seminar schedule | Google Calendar "CGCA Friday Seminar Schedule" (public iCal feed) | `tools/update_seminars.py` | `assets/data/seminars.json` |
 | Astronomy Club meetings | Google Calendar "UWM Astronomy Club" | `tools/update_seminars.py --calendar … --out assets/data/astroclub.json` | `assets/data/astroclub.json` |
 | Coffeeshop Astrophysics talks | https://coffee.cgca.uwm.edu/talks/ (read from the page, which has no feed) | `tools/update_coffeeshop.py` | `assets/data/coffeeshop.json` |
-| Publications (last 12 months) | CGCA ADS library `rPiNON1ZQjawuMxyDLfKTA` | `tools/update_publications.py` | `assets/data/publications.json` |
+| Directory | Google Sheet "Published Roster" (auto-filled from the CGCA ROSTER sheet) | `tools/update_directory.py` | `assets/data/directory.json` |
+| Publications: the last 12 months, plus totals (papers, citations, h-index) for the whole library | CGCA ADS library `rPiNON1ZQjawuMxyDLfKTA` and the ADS metrics service | `tools/update_publications.py` | `assets/data/publications.json` |
 
 - The steps run independently: if one source is down, the others still update, and the run is marked as
   failed so GitHub e-mails the repository admins.
@@ -87,6 +89,68 @@ Each one only commits when something actually changed.
   (`parse()` in `tools/update_coffeeshop.py`).
 - GitHub pauses scheduled workflows in public repositories after 60 days without activity. It e-mails a warning
   first, and one click on the Actions tab re-enables them.
+
+### Publications and ADS metrics
+
+The **Publications** page has two parts, both read from `assets/data/publications.json`:
+
+- **Three boxes: Total papers, Total citations, H-index.** These cover **every paper in the CGCA ADS library**
+  (all years), and are the same numbers as the library's *Metrics* view on ADS.
+- **Papers from the past 12 months**, newest first and grouped by month, with a search box and a "Refereed only"
+  filter. Each paper links to its ADS page, arXiv and DOI.
+
+**Where the papers come from.** Everything is driven by the ADS library
+[`rPiNON1ZQjawuMxyDLfKTA`](https://ui.adsabs.harvard.edu/public-libraries/rPiNON1ZQjawuMxyDLfKTA).
+To get a paper onto the website, add it to that library on ADS (the library's owner or collaborators can do this).
+It appears on the site after the next daily run. The website itself never needs editing for publications.
+
+**What `tools/update_publications.py` does**, once a day (09:41 UTC, about 3:41 am in Milwaukee in winter) or when
+**Update site data** is run by hand:
+
+1. Asks the ADS search API for the library's papers published since the first day of the month 12 months ago
+   (`q=docs(library/…)` with a `pubdate` filter), with titles, authors, journal, DOI, arXiv ID, refereed status and
+   citation counts.
+2. Asks the ADS search API for the bibcodes of **all** papers in the library.
+3. Sends those bibcodes to the ADS **metrics** service (`POST /v1/metrics`) and keeps three numbers:
+   `basic stats → number of papers`, `citation stats → total number of citations` and `indicators → h`.
+4. Writes `assets/data/publications.json` only if something changed. The page's "Last updated" date is the date of
+   the last change.
+
+**Safeguards.**
+
+- No `ADS_API_TOKEN`: the step stops and the workflow run is marked failed (GitHub e-mails the admins); the existing
+  data is left alone.
+- ADS returns no papers: the existing data is left alone.
+- The metrics service fails but the search works: the paper list updates and the **previous totals are kept**
+  (a warning appears in the workflow log).
+
+**The ADS token.**
+
+- A token belongs to one ADS account. Create it under ADS → Settings → API Token and store it as the repository
+  secret `ADS_API_TOKEN` (see [One-time setup](#one-time-setup)).
+- If that person leaves or regenerates their token, the publications step starts failing: add a new token under
+  Settings → Secrets and variables → Actions → `ADS_API_TOKEN` → Update. A shared group account is a good choice.
+- ADS allows a few thousand API requests per day per token; this job uses a handful.
+
+**After the first run**, compare the three boxes with the library's Metrics view on ADS; they should match.
+If a box shows "–", ADS has renamed one of the fields above: adjust `summarise()` in `tools/update_publications.py`.
+
+**Changing things.**
+
+- How many months the list covers: `MONTHS = 12` near the top of `tools/update_publications.py`.
+- A different ADS library: `LIBRARY_ID` in the same file (and the links in `build/pages.py`, search for `ADS_LIB`).
+- How author lists are shortened ("A, B, and C" / "A, B, C et al."): `author_list()` in the same file.
+- The time of the daily run: the second `cron:` line in `.github/workflows/update-events.yml`, and the matching
+  `github.event.schedule == '41 9 * * *'` condition on the Publications step.
+
+**Testing without ADS.** The script can read saved ADS responses:
+
+```bash
+python3 tools/update_publications.py search-response.json metrics-response.json
+```
+
+`search-response.json` is the JSON returned by `/v1/search/query` (with `response.docs`), and
+`metrics-response.json` is the JSON returned by `/v1/metrics`. The second file is optional.
 
 ---
 
@@ -116,6 +180,11 @@ after their e-mail username, then add their row.
 
 **Someone leaves:** delete their row from `members.csv` and add `name,photo,role` to
 **`content/former_members.csv`** (alphabetical), with the role they held. Keep their photo in `assets/imgs/people/`.
+
+**Directory page:** the Directory is separate from the Members page. It lists everyone on the CGCA roster with
+title, office and e-mail, and it updates itself: edit the **ROSTER** Google Sheet, which fills the "Published Roster"
+sheet, and the Directory page follows within an hour. In the roster, offices given as a bare number are shown as KIRC rooms
+("4175" → "KIRC 4175"), "0" means no office, and e-mail usernames get "@uwm.edu" added.
 
 **Faculty** have a separate page with longer bios. Those are in `build/pages.py` (search for `FAC = [`, and
 `EMER = [` for emeritus faculty). Faculty photos go in `assets/imgs/faculty/`. Add new faculty to `members.csv` too.
@@ -198,6 +267,7 @@ pip install -r tools/requirements-events.txt
 python3 tools/update_seminars.py
 python3 tools/update_seminars.py --calendar ne9qthekb1ql0g1vjn9q78d4us@group.calendar.google.com --out assets/data/astroclub.json
 python3 tools/update_coffeeshop.py
+python3 tools/update_directory.py
 ADS_API_TOKEN=your-token python3 tools/update_publications.py
 ```
 
@@ -220,7 +290,8 @@ If the server pulls from GitHub, make sure it pulls often enough to pick up the 
 1. **Allow Actions to commit:** Settings → Actions → General → Workflow permissions → **Read and write permissions**.
 2. **ADS token for publications:** create a free token on ADS (log in → Settings → API Token), then add it under
    Settings → Secrets and variables → Actions → **New repository secret**, named `ADS_API_TOKEN`.
-   Run **Update site data** once by hand to fill in the full year of publications.
+   Run **Update site data** once by hand to fill in the full year of publications and the library totals, then compare
+   the totals with the library's Metrics view on ADS (see [Publications and ADS metrics](#publications-and-ads-metrics)).
 3. **Retire the old ADS publications script**, if it still runs on the server; it would overwrite the new
    Publications page.
 4. **Cancel the feedwind widget** (widget 85765) that the old site used for seminars; it's no longer used.
@@ -254,21 +325,26 @@ Found during the redesign (December 2026). Tick them off or turn them into GitHu
 - [ ] **Seminar time and room:** the Seminars page sidebar says "Usually Fridays at 1:00 pm in Room 2175".
       I worked this out from the calendar; please confirm. Seminars and club meetings without a location in the
       calendar are shown as "KIRC 2175" (`assets/js/seminars.js`).
-- [ ] **Members list:** check roles, offices and e-mails. For example Lia Medeiros (`lia@ias.edu`),
-      Warren Anderson (`anders15@caltech.edu`) and Michael Manske (`ligo.org`) have non-UWM addresses.
-- [ ] **Books page author bios** date from the books' publication: Jolien Creighton is described as an Associate
-      Professor, and Warren Anderson as a scientist at UWM.
+- [ ] **Members list:** check roles and offices against the roster (e-mails for Lia Medeiros, Warren Anderson and
+      Mike Manske were updated to their UWM addresses in December 2026).
+- [ ] **Members page vs. roster:** the Members page (`content/members.csv`) and the CGCA roster (Directory page)
+      disagree. On the roster but not the Members page: Rohan Amanaganti, Calvin Dear, Kyle Gourlie, Kokoro Hosogi,
+      George Kharchilava, Hanbit Oh, Xavier Siemens, Yat To (Simon) Tang, Yu-Ping (Peter) Teng, Leo Tsukada,
+      Jason Vazquez, Ellen Zweibel. On the Members page but not the roster: Lulu Agazie, Tai Jespersen,
+      Joseph David Quinn-Vitabile, Leonard Parker (emeritus). Simon Yeung's name is written differently in the two.
+      *Idea:* the Members page could be generated from the roster too, with `members.csv` only adding photos and websites.
+- [ ] **Roster e-mail typo:** Bruce Allen's address in the roster ends in `aei.mpg.ed` (missing the final "e").
+- [ ] **Books page author bios** date from the books' publication: Warren Anderson is described as a scientist at UWM.
 - [ ] **Data Center page:** Nemo's specifications (2280 cores, 675 TB, deployed 2018) may be out of date.
 - [ ] **Meetings page:** the most recent hosted meeting listed is from March 2021.
 - [ ] **Maker Faire page:** describes the 2016 and 2017 Maker Faires; the Immersive Media Lab link goes to X/Twitter.
 - [ ] **Open positions:** the faculty position (selection began November 29, 2026) should be removed when filled.
-- [ ] **Directory page** embeds an old-style Google Sheets link; check that it still displays.
 - [ ] **Astronomy Club:** the description says the club "meets weekly"; the calendar is currently empty.
 
 ### Setup still to do
 
 - [ ] Add the `ADS_API_TOKEN` secret and run **Update site data** (until then, the Publications page shows only the
-      11 most recent papers, copied by hand).
+      11 most recent papers, copied by hand, and the totals from the old page as of December 10, 2026).
 - [ ] Run **Update site data** once so the Coffeeshop, seminar and Astronomy Club data are complete.
 - [ ] Retire the old ADS script and the feedwind widget (see [One-time setup](#one-time-setup)).
 
