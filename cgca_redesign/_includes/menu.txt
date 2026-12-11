@@ -18,5 +18,4 @@ Internal
 For the Public
     40 | CoffeeShop Astrophysics | http://coffee.cgca.uwm.edu/
     50 | Manfred Olson Planetarium | https://uwm.edu/planetarium/
-    60 | Pulsar Science Collaboratory | https://pulsars.nanograv.org/
     70 | Einstein@Home | http://einstein.phys.uwm.edu/

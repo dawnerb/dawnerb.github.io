@@ -18,6 +18,8 @@ footer, fills in lists from a handful of content files, and writes the finished 
   - [Menu, header and footer](#menu-header-and-footer)
 - [Building and previewing locally](#building-and-previewing-locally)
 - [Deploying](#deploying)
+  - [Option A: GitHub Pages (recommended)](#option-a-github-pages-recommended)
+  - [Option B: UWM's web server](#option-b-uwms-web-server)
 - [One-time setup](#one-time-setup)
 - [Open issues to address](#open-issues-to-address)
 
@@ -346,16 +348,48 @@ ADS_API_TOKEN=your-token python3 tools/update_publications.py
 
 ## Deploying
 
-Copy the repository's files to the web server **on top of** the existing site.
-Many images (member photos, news posters, handouts, book covers) live only in the existing `assets/imgs/` folder
-and are not in this repository's redesign files, so **don't delete the existing `assets/imgs/` when deploying**.
+The pages are complete, plain HTML: the header, menu and footer are already built into each one, so the server
+needs no include support or build step. `pages/`, `_includes/`, `build/`, `content/` and `tools/` are the sources
+and don't need to be served. The news and event pages keep the same addresses as on the old site, so existing
+links keep working.
 
-The news and event pages keep the same addresses as on the old site, so existing links keep working.
+There are two ways to put the site online.
 
-The pages are complete, plain HTML: the header and footer are already built into each one, so the server
-needs no include support, and `pages/`, `_includes/`, `build/`, `content/` and `tools/` don't need to be served.
+### Option A: GitHub Pages (recommended)
 
-If the server pulls from GitHub, make sure it pulls often enough to pick up the hourly data commits.
+GitHub serves the site straight from the repository, so every commit is live within a minute or two, including
+the hourly data updates and the pages rebuilt by the **Build site** Action.
+
+1. **Add the images first.** Many images (member photos, news posters, handouts, book covers) are on the old web
+   server's `assets/imgs/` folder and not in this repository. GitHub Pages can only serve what's in the repository,
+   so copy the old server's `assets/imgs/` into the repository's `assets/imgs/` before switching, keeping the new
+   files where both have the same name. Otherwise those pictures will be missing.
+2. **Turn on Pages:** Settings → **Pages** → Build and deployment → Source: **Deploy from a branch**;
+   Branch: **main**, folder **/ (root)** → Save.
+3. **Custom domain:** on the same page, the Custom domain box should show `cgca.uwm.edu`, read from the `CNAME` file.
+   If it's empty, type it in and save.
+4. **DNS:** ask UWM's DNS administrators to point `cgca.uwm.edu` at GitHub. They need to replace the current record
+   with a **CNAME record** for `cgca.uwm.edu` pointing to `<owner>.github.io`, where `<owner>` is the GitHub
+   account or organisation that owns this repository. Until they do, `cgca.uwm.edu` keeps showing the old server.
+   The change can take up to a day to reach everyone.
+5. **HTTPS:** once GitHub shows the DNS check as successful and has issued a certificate (this can take a while),
+   tick **Enforce HTTPS** on the Pages settings page.
+6. **Check updates go live:** after the next hourly **Update site data** commit, look in the Actions tab for a
+   "pages build and deployment" run following it, and check that the change shows on the site.
+
+Two files at the top of the repository exist for GitHub Pages; keep both:
+
+- **`CNAME`** holds the domain, `cgca.uwm.edu`. Deleting it can switch the site back to the default
+  `<owner>.github.io` address.
+- **`.nojekyll`** (empty) stops GitHub Pages from running Jekyll on the site. Jekyll would misread the settings
+  blocks in `pages/` and the `{{ … }}` markers and the build would fail. Some file browsers hide files whose names
+  start with a dot, so make sure it was copied.
+
+### Option B: UWM's web server
+
+Copy the repository's files to the web server **on top of** the existing site. **Don't delete the existing
+`assets/imgs/`**: it holds images that aren't in this repository. The `CNAME` and `.nojekyll` files do nothing
+there. If the server pulls from GitHub, make sure it pulls often enough to pick up the hourly data commits.
 
 ---
 
@@ -390,8 +424,6 @@ Found during the redesign (December 2026). Tick them off or turn them into GitHu
 
 ### Out-of-date or unconfirmed information
 
-- [ ] **Pulsar Science Collaboratory contact:** the Public Outreach card says to contact Dr. Joe Swiggum, who is
-      listed under former members.
 - [ ] **Lodging section** (Visitors page): the hotel list and the reimbursement rule ("must stay at one of these
       hotels") come from the old site; check that they are still current.
 - [ ] **Union parking directions** (Visitors page): the description of the Union garage (stub at entrance, pay at
@@ -421,6 +453,8 @@ Found during the redesign (December 2026). Tick them off or turn them into GitHu
       11 most recent papers, copied by hand, and the totals from the old page as of December 10, 2026).
 - [ ] Run **Update site data** once so the Coffeeshop, seminar and Astronomy Club data are complete.
 - [ ] Retire the old ADS script and the feedwind widget (see [One-time setup](#one-time-setup)).
+- [ ] If moving to GitHub Pages: copy the old server's `assets/imgs/` into the repository, turn on Pages, and ask UWM's
+      DNS administrators to point `cgca.uwm.edu` at GitHub (see [Option A](#option-a-github-pages-recommended)).
 
 ### Nice to have
 
