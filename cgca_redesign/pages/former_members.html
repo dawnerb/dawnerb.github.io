@@ -1,0 +1,39 @@
+---
+title: Former Members
+menu: People
+menu_label: Former members
+order: 40
+kicker: People
+h1: Former Members
+lead: People who have previously worked in the Center for Gravitation, Cosmology and Astrophysics and have moved on to other things.
+description: Former members of the CGCA at UW-Milwaukee.
+search: Page of a university astrophysics research centre website with a dark header band and clean cards. A searchable grid of past members of the centre with photos and the roles they held.
+---
+<main class="page"><div class="wrap">
+<div class="tools" role="search"><input id="q" type="search" placeholder="Search former members" aria-label="Search former members"><span class="count" id="count" aria-live="polite"></span></div>
+<ul class="people small" id="list"></ul>
+<p class="empty" id="none" hidden>No one matches that search.</p>
+</div></main>
+
+<script>
+{
+const people = {{ former_members }};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const avatar = (name, img, cls) => (!img || img === 'blank.png')
+  ? `<img class="avatar" alt="" data-name="${esc(name)}">`
+  : `<img class="avatar" src="assets/imgs/people/${esc(img)}" alt="" data-name="${esc(name)}" loading="lazy">`;
+
+const list = document.getElementById('list'), q = document.getElementById('q');
+function render() {
+  const t = q.value.trim().toLowerCase();
+  const rows = people.filter(([n, , r]) => !t || (n + ' ' + r).toLowerCase().includes(t));
+  list.innerHTML = rows.map(([n, img, r]) => `<li class="person">${avatar(n, img)}<h3>${esc(n)}</h3>${r ? `<p class="role">${esc(r)}</p>` : ''}</li>`).join('');
+  list.querySelectorAll('img.avatar:not([src])').forEach(window.cgcaFixImg);
+  document.getElementById('none').hidden = rows.length > 0;
+  document.getElementById('count').textContent = rows.length + ' former members';
+}
+q.addEventListener('input', render);
+render();
+}
+</script>

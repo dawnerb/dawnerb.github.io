@@ -1,0 +1,61 @@
+---
+title: Astronomy Club
+menu: For the Public
+order: 20
+kicker: For the public
+h1: UWM Astronomy Club
+lead: Meeting dates and locations are listed in the schedule below.
+description: The UWM Astronomy Club: meeting schedule, photos and resources.
+search: Page of a university astrophysics research centre website with a dark header band and clean cards. Describes the student astronomy club with its meeting schedule, a sideways-scrolling photo gallery, helpful links and a calendar.
+---
+<style>
+.gal{position:relative;margin-bottom:36px}
+.gtrack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--radius)}
+.gtrack figure{flex:0 0 min(78%,640px);scroll-snap-align:start;min-width:0}
+.gtrack img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#1a2342}
+.gbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.gbtns button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.embed iframe{height:560px;background:#fff}
+</style>
+<main class="page"><div class="wrap">
+<div class="gal" aria-label="Astronomy Club photos"><div class="gtrack" id="gtrack" tabindex="0">
+<figure><img src="assets/imgs/astroclub/IMG_2482.png" alt="David Day at Arecibo" loading="lazy"><figcaption>David Day at Arecibo</figcaption></figure>
+<figure><img src="assets/imgs/astroclub/IMG_1637.png" alt="Students at the GBT" loading="lazy"><figcaption>Students at the GBT</figcaption></figure>
+<figure><img src="assets/imgs/astroclub/10440722_574158899396835_4421400099134936825_n.png" alt="Astronomy Club at Yerkes Observatory" loading="lazy">
+<figcaption>Astronomy Club at Yerkes Observatory</figcaption></figure>
+<figure><img src="assets/imgs/astroclub/DSC_0495.png" alt="Students assembling MWA dipoles" loading="lazy"><figcaption>Students assembling MWA dipoles</figcaption></figure>
+<figure><img src="assets/imgs/astroclub/DSC_7879(3).png" alt="UWM-henge" loading="lazy"><figcaption>UWM-henge</figcaption></figure>
+<figure><img src="assets/imgs/astroclub/IMG_9884.png" alt="Astronomy Club helping to build a living sundial" loading="lazy">
+<figcaption>Astronomy Club helping to build a living sundial</figcaption></figure>
+</div><div class="gbtns"><button id="gprev" aria-label="Previous photo">‹</button><button id="gnext" aria-label="Next photo">›</button></div></div>
+<div class="split">
+<div class="prose">
+<h2>About the club</h2>
+<p>The UWM Astronomy Club meets weekly to discuss astronomy research, astronomy in the news, and related topics. It is run by UWM faculty David Kaplan, Dawn Erb, Lia Medeiros, and Sarah Vigeland.</p>
+<p><a class="mail btn gold" data-u="astroclub-info" data-d="uwm.edu" href="contact.html">Questions? Email us</a></p>
+<h2>Schedule</h2>
+<div data-seminars data-kind="meetings" data-json="assets/data/astroclub.json" data-calendar="ne9qthekb1ql0g1vjn9q78d4us@group.calendar.google.com">
+<p class="sem-loading">Loading the meeting schedule…</p></div>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><a class="btn line small" href="https://calendar.google.com/calendar/render?cid=ne9qthekb1ql0g1vjn9q78d4us%40group.calendar.google.com">Add to Google Calendar</a><a class="btn line small" href="https://calendar.google.com/calendar/ical/ne9qthekb1ql0g1vjn9q78d4us%40group.calendar.google.com/public/basic.ics">iCal / Outlook</a></p>
+</div>
+<aside class="aside">
+<div class="card"><h2>Helpful sites</h2><ul>
+<li><a href="https://www.facebook.com/UWMAstroClub">Astronomy Club Facebook</a></li>
+<li><a href="https://www.lsc-group.phys.uwm.edu/wiki/AstronomyClub">Astronomy Club Wiki Page</a></li>
+<li><a href="https://pulsars.nanograv.org/">Pulsar Science Collaboratory</a></li>
+<li><a href="http://www.atnf.csiro.au/research/pulsar/psrcat/">ATNF Pulsar Database</a></li>
+<li><a href="http://www.jb.man.ac.uk/~pulsar/Resources/epn/browser.html">European Pulsar Network</a></li></ul></div>
+</aside>
+</div>
+</div></main>
+<script src="assets/js/seminars.js"></script>
+
+<script>
+{
+const tr = document.getElementById('gtrack');
+const step = d => tr.scrollBy({left: d * tr.querySelector('figure').offsetWidth, behavior: 'smooth'});
+document.getElementById('gprev').addEventListener('click', () => step(-1));
+document.getElementById('gnext').addEventListener('click', () => step(1));
+tr.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+}
+</script>

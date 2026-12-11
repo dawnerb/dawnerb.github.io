@@ -1,0 +1,270 @@
+---
+full_title: Leonard E. Parker Center for Gravitation, Cosmology & Astrophysics
+header: none
+description: The Leonard E. Parker Center for Gravitation, Cosmology & Astrophysics at UW-Milwaukee: more than forty researchers using observation, theory and computation with the world's premier electromagnetic and gravitational-wave observatories.
+search: Home page for a university research centre in gravitation, cosmology and astrophysics. Visitors see a dark hero with a gravitational-wave chirp, key facts, six illustrated research areas, upcoming public talks and seminars, collaborations, and ways to get involved. Resembles a modern university department or research institute website.
+---
+<style>
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 10%,#1d2a55 0%,var(--space2) 38%,var(--space) 75%);color:#fff;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;opacity:.55;background-image:radial-gradient(1px 1px at 12% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 70%,#cfd8ff 50%,transparent 51%),radial-gradient(1px 1px at 88% 60%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 25% 85%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 55% 35%,#fff 50%,transparent 51%);background-size:420px 380px}
+.chirp{position:absolute;z-index:-1;left:-4%;right:-4%;bottom:6%;height:62%;background:center/100% 100% no-repeat;opacity:.55;-webkit-mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 30%,rgba(0,0,0,.35) 48%,#000 70%,#000 88%,transparent);mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 30%,rgba(0,0,0,.35) 48%,#000 70%,#000 88%,transparent)}
+.chirp{background-image:url(assets/imgs/gw-chirp.png)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end;padding-block:clamp(64px,9vw,120px) clamp(48px,6vw,80px)}
+.hero .kicker{color:var(--gold)}
+.hero h1 span{display:block;font-size:.55em;font-weight:600;color:#d7dbea;margin-bottom:.2em}
+.hero .lead{color:#dfe3ef}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.next{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:22px 24px;backdrop-filter:blur(6px)}
+.next .tag{display:inline-block;background:var(--gold);color:#121521;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;margin-bottom:12px}
+.next h3{font-size:20px;margin-bottom:6px}
+.next p{color:#cdd2e1;margin-bottom:12px;font-size:16px}
+.next a{color:var(--gold);font-weight:650}
+.next .slide{transition:opacity .25s ease;min-height:176px;display:flex;flex-direction:column;align-items:flex-start}.next .slide a{margin-top:auto}.next .slide.out{opacity:0}
+.next .dots{display:flex;gap:4px;margin-top:16px}
+.next .dots button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.next .dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .2s,transform .2s}
+.next .dots button[aria-current=true]::before{background:var(--gold);transform:scale(1.25)}
+.next .dots button:hover::before{background:rgba(255,255,255,.7)}
+@media (max-width:860px){.chirp{opacity:.22;height:34%;bottom:3%}.hero .wrap{grid-template-columns:minmax(0,1fr)}</style>
+<section class="hero">
+  <div class="chirp" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="kicker">University of Wisconsin–Milwaukee</p>
+      <h1><span>The Leonard E. Parker Center for</span>Gravitation, Cosmology &amp; Astrophysics</h1>
+      <p class="lead">More than forty researchers, including six faculty members, push the frontiers of astrophysics through the novel use of observation, theory, and computation, using the world’s premier electromagnetic and gravitational-wave observatories.</p>
+      <div class="cta"><a class="btn gold" href="research.html">Explore our research</a><a class="btn ghost" href="#events">Public talks &amp; seminars</a></div>
+    </div>
+    <aside class="next" id="next-talk" aria-live="polite"></aside>
+  </div>
+</section>
+<style>
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.area{position:relative;display:flex;flex-direction:column;background:var(--bg);border:2px dashed var(--c);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.area:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(10,14,26,.16)}
+.area figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:#0a0e1a}
+.area img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.area:hover img{transform:scale(1.04)}
+.area .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.area h3{color:light-dark(var(--c),color-mix(in srgb,var(--c) 55%,white))}
+.area p{color:var(--muted);font-size:16px;flex:1}
+.area .go{font-weight:650;font-size:15px}
+.area .go::after{content:" →"}
+@media (max-width:980px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.areas{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="kicker">Research</p><h2>From ripples in space-time to the first image of a black hole</h2></div>
+      <a class="more" href="research.html">All research →</a>
+    </div>
+    <div class="areas">
+      <a class="area" data-area="gw" href="research.html#gravitational-waves">
+<figure><img src="assets/imgs/research/gravitational-waves.jpg" alt="Illustration of two black holes spiralling together, sending out ripples in space-time" loading="lazy"></figure>
+<div class="body">
+<h3>Gravitational-wave Astronomy</h3>
+<p>Leading roles in LIGO and the LIGO-Virgo-KAGRA Collaboration, detecting mergers of black holes and neutron stars across the universe.</p>
+<span class="go">Learn more</span></div></a>
+      <a class="area" data-area="pta" href="research.html#nanograv">
+<figure><img src="assets/imgs/research/nanograv.jpg" alt="Illustration of pulsars sending radio pulses to Earth across a warped grid of space-time" loading="lazy" style="object-position:center top"></figure>
+<div class="body">
+<h3>Pulsar Searching and NANOGrav</h3>
+<p>Finding new millisecond pulsars to build a galaxy-sized detector for ultra-faint gravitational waves from giant black-hole pairs.</p>
+<span class="go">Learn more</span></div></a>
+      <a class="area" data-area="eht" href="research.html#event-horizon">
+<figure><img src="assets/imgs/research/event-horizon.jpg" alt="Glowing orange ring of light around a dark black-hole shadow" loading="lazy" style="object-position:center 55%"></figure>
+<div class="body">
+<h3>Black Holes and the Event Horizon Telescope</h3>
+<p>Comparing EHT images with simulations of accreting supermassive black holes to test general relativity.</p>
+<span class="go">Learn more</span></div></a>
+      <a class="area" data-area="obs" href="research.html#observational">
+<figure><img src="assets/imgs/research/galaxy-outflows.jpg" alt="Illustration of gas flowing into and out of a galaxy" loading="lazy"></figure>
+<div class="body">
+<h3>Observational Astrophysics</h3>
+<p>From radio waves to X-rays: neutron stars, white dwarfs, next-generation radio observatories, and galaxy evolution.</p>
+<span class="go">Learn more</span></div></a>
+      <a class="area" data-area="th" href="research.html#theory">
+<figure><img src="assets/imgs/research/stellar-disruption-card.jpg" alt="Three frames of a simulation showing gas swirling around a compact object" loading="lazy"></figure>
+<div class="body">
+<h3>Theoretical &amp; Computational Astrophysics</h3>
+<p>Simulating the fluid and explosive behaviour of exploding stars and stars torn apart by black holes.</p>
+<span class="go">Learn more</span></div></a>
+      <a class="area" data-area="edu" href="research.html#outreach">
+<figure><img src="assets/imgs/research/coffeeshop-astrophysics.jpg" alt="Coffeeshop Astrophysics poster: milk poured into coffee forming a spiral galaxy" loading="lazy" style="object-position:center 60%"></figure>
+<div class="body">
+<h3>Education and Outreach</h3>
+<p>Mentoring undergraduate and PhD students, and free public talks across Milwaukee and Wisconsin.</p>
+<span class="go">Learn more</span></div></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.ev-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+.talks{list-style:none;margin:0;padding:0}
+.talk{display:grid;grid-template-columns:78px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.talk:last-child{border-bottom:1px solid var(--line)}
+.date{text-align:center;border-radius:12px;padding:8px 4px;background:var(--paper);font-family:var(--head);line-height:1.1;align-self:start}
+.date b{display:block;font-size:26px}
+.date span{font-size:13px;color:var(--muted)}
+.talk.up .date{background:var(--gold);color:#121521}.talk.up .date span{color:#3d3000}
+.talk h3{font-size:18px;margin-bottom:4px}
+.talk h3 a{text-decoration:none}.talk h3 a:hover{text-decoration:underline}
+.talk p{margin:0;color:var(--muted);font-size:16px}
+.talk p.series{font-size:14px;font-weight:650;color:var(--gold-ink);margin-bottom:2px}.talk p.series a{color:inherit}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px;background:var(--line);color:var(--muted)}
+.talk.up .pill{background:var(--gold);color:#121521}
+.ev-grid h3.col{font-size:22px;margin-bottom:14px}
+@media (max-width:900px){.ev-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="events">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="kicker">News &amp; Events</p><h2>Talks, seminars and open houses</h2></div>
+      <a class="more" href="news.html">Recent news →</a>
+    </div>
+    <div class="ev-grid">
+      <div><h3 class="col">Public talks &amp; events</h3><ul class="talks" id="talks"></ul>
+        <p style="margin-top:14px"><a class="more" href="https://coffee.cgca.uwm.edu/talks/">All Coffeeshop Astrophysics talks →</a></p></div>
+      <div><h3 class="col"><a href="seminars.html" style="text-decoration:none">Seminars</a></h3>
+        <div data-seminars data-limit="3" data-past="no"><p class="sem-loading">Loading seminars…</p></div>
+        <p style="margin-top:14px"><a class="more" href="seminars.html">Full seminar schedule →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.collab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.collab a{display:block;padding:16px 18px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-decoration:none;transition:border-color .15s}
+.collab a:hover{border-color:var(--gold)}
+.collab b{display:block;font-family:var(--head);font-size:18px}
+.collab span{font-size:14px;color:var(--muted)}
+@media (max-width:900px){.collab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band alt" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+<div>
+<p class="kicker">Projects</p>
+<h2>Collaborations and projects</h2></div>
+<p>CGCA members help lead international collaborations and build tools used by researchers and the public around the world.</p></div>
+    <div class="collab">
+      <a href="https://www.ligo.caltech.edu/"><b>LIGO</b><span>Laser Interferometer Gravitational-wave Observatory</span></a>
+      <a href="http://nanograv.org"><b>NANOGrav</b><span>North American Nanohertz Observatory for Gravitational Waves</span></a>
+      <a href="https://eventhorizontelescope.org/"><b>EHT</b><span>Event Horizon Telescope Collaboration</span></a>
+      <a href="http://einstein.phys.uwm.edu"><b>Einstein@Home</b><span>Volunteer computing to search for pulsars and gravitational waves</span></a>
+      <a href="https://ztf.caltech.edu/"><b>ZTF</b><span>Zwicky Transient Facility optical sky survey</span></a>
+      <a href="research.html#rns"><b>RNS</b><span>Rapidly rotating neutron star code</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.join{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.join a{display:block;padding:26px;border-radius:var(--radius);background:var(--paper);text-decoration:none;border-top:4px solid var(--gold)}
+.join h3{margin-bottom:8px}
+.join p{color:var(--muted);margin:0 0 12px;font-size:16px}
+.join span{font-weight:650;color:var(--gold-ink)}
+.give{margin-top:40px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;background:var(--space);color:#fff;border-radius:var(--radius);padding:32px clamp(22px,4vw,44px);position:relative;overflow:hidden}
+.give::after{content:"";position:absolute;right:-60px;top:-40px;width:420px;height:220px;background:url(assets/imgs/gw-chirp.png) center/contain no-repeat;opacity:.18}
+.give h2{font-size:clamp(22px,2.4vw,30px);margin-bottom:6px}
+.give p{margin:0;color:#c9cdd9;max-width:58ch}
+.give .btn{position:relative;z-index:1}
+@media (max-width:900px){.join{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="involved">
+  <div class="wrap">
+    <div class="section-head"><div><p class="kicker">Get involved</p><h2>Study, work and explore with us</h2></div></div>
+    <div class="join">
+      <a href="students.html"><h3>For students</h3><p>Undergraduate and PhD research in the Department of Physics &amp; Astronomy, mentored by CGCA members.</p><span>Student opportunities →</span></a>
+      <a href="positions.html"><h3>Open positions</h3><p>Postdoctoral, research and staff openings at the Center.</p><span>See positions →</span></a>
+      <a href="public.html"><h3>For the public</h3><p>Coffeeshop Astrophysics, the astronomy club, the planetarium, open houses and more — all free.</p><span>Join an event →</span></a>
+    </div>
+    <div class="give">
+      <div><h2>Support discovery at UWM</h2><p>Gifts to the Leonard E. Parker Center fund student research, public outreach and new science.</p></div>
+      <a class="btn gold" href="https://www.givecampus.com/campaigns/56011/donations/new?designation=leonardeparkercenterforgravitationcosmologyandastrophysicsfund&amp;a=10494202">Make a Gift</a>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/seminars.js"></script>
+<script>
+{
+  // Public talks & events: the Center's own talks (from content/posts.py via build/build.py) plus
+  // Coffeeshop Astrophysics talks from assets/data/coffeeshop.json, which tools/update_coffeeshop.py
+  // refreshes from https://coffee.cgca.uwm.edu/talks/. "Upcoming" / "Past" labels update automatically by date.
+  // The Center's own public talks: filled in by the build from content/posts.py
+  const cgcaTalks = {{ cgca_talks }}.map(t => ({...t, series: "CGCA public talk"}));
+  const COFFEE = "https://coffee.cgca.uwm.edu/talks/";
+  const SHOW = 5;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const parse = d => { const [y,m,dd] = d.slice(0,10).split("-").map(Number); return new Date(y, m-1, dd); };
+  const mon = d => d.toLocaleString("en-US",{month:"short"});
+  const fromCoffee = e => ({
+    date: e.start.slice(0,10), title: e.title, url: COFFEE, video: e.video,
+    series: "Coffeeshop Astrophysics", venue: (e.venue || "").split(" (")[0],
+    time: new Date(e.start).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Chicago"}),
+    text: e.speakers ? "With " + e.speakers : (e.parts || []).map(p => p.title).join(" · ")
+  });
+  function render(all) {
+    const up = all.filter(t => parse(t.date) >= today).sort((a,b) => parse(a.date) - parse(b.date));
+    const past = all.filter(t => parse(t.date) < today).sort((a,b) => parse(b.date) - parse(a.date));
+    document.getElementById("talks").innerHTML = [...up, ...past].slice(0, SHOW).map(t => {
+      const d = parse(t.date), isUp = d >= today;
+      const meta = [t.series, t.venue, isUp ? t.time : ""].filter(Boolean).map(esc).join(" · ");
+      const video = !isUp && t.video ? ` · <a href="${esc(t.video)}">Watch the video</a>` : "";
+      return `<li class="talk${isUp ? " up" : ""}"><div class="date"><b>${d.getDate()}</b><span>${mon(d)} ${d.getFullYear()}</span></div>
+        <div><h3><a href="${esc(t.url)}">${esc(t.title)}</a><span class="pill">${isUp ? "Upcoming" : "Past"}</span></h3>
+        <p class="series">${meta}${video}</p><p>${esc(t.text)}</p></div></li>`;
+    }).join("");
+    showNext(up);
+  }
+
+  // Highlight card: rotates through upcoming talks (pauses on hover/focus; no auto-rotation with reduced motion).
+  const card = document.getElementById("next-talk");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let slides = [], idx = 0, timer = null, paused = false;
+  const slideHTML = (t, i) => {
+    const d = parse(t.date);
+    return `<span class="tag">${i === 0 ? "Next public talk" : "Coming up"}</span><h3>${esc(t.title)}</h3>
+      <p>${d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})}${t.series === "Coffeeshop Astrophysics" ? " · Coffeeshop Astrophysics" : ""}</p>
+      <a href="${esc(t.url)}">Details →</a>`;
+  };
+  function show(i, animate) {
+    idx = (i + slides.length) % slides.length;
+    const body = card.querySelector(".slide"), dots = card.querySelectorAll(".dots button");
+    const swap = () => { body.innerHTML = slideHTML(slides[idx], idx); body.classList.remove("out");
+      dots.forEach((b, k) => b.setAttribute("aria-current", k === idx)); };
+    if (animate && !still) { body.classList.add("out"); setTimeout(swap, 250); } else swap();
+  }
+  function showNext(up) {
+    clearInterval(timer); slides = up.slice(0, 5); idx = 0;
+    if (!slides.length) {
+      card.innerHTML = `<div class="slide"><span class="tag">Coffeeshop Astrophysics</span><h3>Drink coffee. Talk science.</h3><p>Free public talks led by our PhD students and postdocs.</p><a href="${COFFEE}">See upcoming talks →</a></div>`;
+      return;
+    }
+    card.innerHTML = `<div class="slide"></div>` + (slides.length > 1
+      ? `<div class="dots" role="group" aria-label="Upcoming talks">${slides.map((t, k) => `<button type="button" aria-label="${esc(t.title)}"></button>`).join("")}</div>` : "");
+    card.querySelectorAll(".dots button").forEach((b, k) => b.addEventListener("click", () => { show(k, true); restart(); }));
+    show(0, false);
+    restart();
+  }
+  function restart() {
+    clearInterval(timer);
+    if (slides.length > 1 && !still) timer = setInterval(() => { if (!paused && !document.hidden) show(idx + 1, true); }, 7000);
+  }
+  card.addEventListener("mouseenter", () => paused = true);
+  card.addEventListener("mouseleave", () => paused = false);
+  card.addEventListener("focusin", () => paused = true);
+  card.addEventListener("focusout", () => paused = false);
+
+  render(cgcaTalks);  // show the Center's talks at once; add Coffeeshop talks when they load
+  fetch("assets/data/coffeeshop.json", {cache: "no-cache"})
+    .then(r => r.ok ? r.json() : {events: []})
+    .then(j => render(cgcaTalks.concat((j.events || []).filter(e => e.start).map(fromCoffee))))
+    .catch(() => {});
+}
+</script>

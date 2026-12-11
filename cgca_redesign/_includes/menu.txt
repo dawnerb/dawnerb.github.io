@@ -1,0 +1,22 @@
+# The site menu. Sections appear in this order; a section with nothing in it is left out.
+#
+# Pages put themselves in a section with "menu:" (and "order:") at the top of their file in pages/,
+# so adding or deleting a page there updates the menu on the next build.
+# Links that aren't pages of this site go here, indented under their section:
+#     order | label | address
+# "order" places them among the section's pages (pages use 10, 20, 30, ...).
+# A line that isn't indented and has an address is a plain link in the bar, like Home.
+
+Home | index.html
+About Us
+People
+News & Events
+Research
+Internal
+    10 | Conference Room Request | https://uwm.edu/physics/about/contact/conference-room-request/
+    20 | Physics & Astronomy Training and Documentation | https://panthers.sharepoint.com/sites/PhysicsAstronomyTrainingandDocumentation
+For the Public
+    40 | CoffeeShop Astrophysics | http://coffee.cgca.uwm.edu/
+    50 | Manfred Olson Planetarium | https://uwm.edu/planetarium/
+    60 | Pulsar Science Collaboratory | https://pulsars.nanograv.org/
+    70 | Einstein@Home | http://einstein.phys.uwm.edu/

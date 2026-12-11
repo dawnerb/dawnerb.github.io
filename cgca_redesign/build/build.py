@@ -1,79 +1,213 @@
 #!/usr/bin/env python3
 """
-Builds the CGCA site's generated pages. Run from anywhere:  python3 build/build.py
+Builds the CGCA website. Run from anywhere:  python3 build/build.py
 
-Reads:   content/members.csv, content/former_members.csv, content/posts.py, and the page templates in build/pages.py
-Writes:  every page except index.html and research.html, plus the news/event pages (e.g. 2026/09/10/public-talk.html),
-         and refreshes the list of the Center's public talks inside index.html.
-The shared header and footer are copied from index.html, so menu or footer changes go there first.
+Reads:   pages/*.html                 one file per page: a short settings block, then the page's HTML
+         _includes/head.html          start of every page (fonts, stylesheet, icon)
+         _includes/header.html        site header; the menu is built into it
+         _includes/footer.html        site footer
+         _includes/menu.txt           menu sections, their order, and links to other sites
+         content/                     members, former members, news and events (see build/blocks.py)
+Writes:  one .html file per page at the top of the site (pages/visitors.html -> visitors.html),
+         plus the news and event pages from content/posts.py (e.g. 2026/09/10/public-talk.html).
+         Pages whose file was removed from pages/ are deleted (tracked in build/generated.txt).
 """
-import html, json, os, re, sys
+import glob, html, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, 'build'), os.path.join(ROOT, 'content')]
-from pages import PAGES
-from posts import POSTS
-from post_page import post_pages
+from blocks import BLOCKS, POSTS  # noqa: E402
+from post_page import post_pages  # noqa: E402
 
-INDEX = os.path.join(ROOT, 'index.html')
-idx = open(INDEX, encoding='utf-8').read()
-HEAD = idx[:idx.index('<style>\n.hero')]
-FOOT = idx[idx.index('<footer'):idx.index('<script src="assets/js/cgca.js">')]
+SITE = 'Leonard E. Parker Center for Gravitation, Cosmology & Astrophysics'
+MANIFEST = os.path.join(ROOT, 'build', 'generated.txt')
 
 
-def page(p):
-    h = HEAD
-    if p.get('base'):  # pages in sub-folders (news posts) resolve every relative link from the site root
-        h = h.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="{p["base"]}">', 1)
-    h = re.sub(r'<title>.*?</title>', f'<title>{p["title"]} | Leonard E. Parker Center for Gravitation, Cosmology &amp; Astrophysics</title>', h)
-    h = re.sub(r'<meta name="claude:search" content="[^"]*">', f'<meta name="claude:search" content="{html.escape(p["search"])}">', h)
-    h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{html.escape(p["desc"])}">', h)
-    h = h.replace('<a href="index.html" aria-current="page">Home</a>', '<a href="index.html">Home</a>')
-    sec = p['section']
-    h = h.replace(f'<li><button aria-expanded="false">{sec}</button>', f'<li><button aria-expanded="false" aria-current="page">{sec}</button>')
-    # mark the current page inside its dropdown
-    h = h.replace(f'<a href="{p.get("current", p["slug"])}.html">', f'<a href="{p.get("current", p["slug"])}.html" aria-current="page">', 1)
-    head = p.get('header') or f'''<section class="phead"><div class="wrap">
-  <p class="kicker">{p["kicker"]}</p>
-  <h1>{p["h1"]}</h1>
-  {('<p class="lead">' + p["lead"] + '</p>') if p.get("lead") else ''}
+class BuildError(Exception):
+    pass
+
+
+def read(path):
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def include(name):
+    """Read a file from _includes/, dropping its leading explanatory comment."""
+    t = read(os.path.join(ROOT, '_includes', name))
+    return re.sub(r'^\s*<!--.*?-->\s*', '', t, count=1, flags=re.S)
+
+
+def fill(template, values):
+    """Replace {{ name }} with values[name]; other double-brace text is left alone."""
+    return re.sub(r'\{\{ *(\w+) *\}\}', lambda m: values[m.group(1)] if m.group(1) in values else m.group(0), template)
+
+
+# ------------------------------------------------------------------ page files
+
+def parse_page(path):
+    """Split a page file into its settings (the block between --- lines) and its HTML."""
+    text = read(path)
+    m = re.match(r'---[ \t]*\n(.*?)\n---[ \t]*\n', text, flags=re.S)
+    if not m:
+        raise BuildError(f'{rel(path)}: the file must start with a settings block between two "---" lines')
+    meta, key = {}, None
+    for n, line in enumerate(m.group(1).split('\n'), 2):
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        if line[0] in ' \t' and key:  # indented line continues the previous setting
+            meta[key] += ' ' + line.strip()
+            continue
+        if ':' not in line:
+            raise BuildError(f'{rel(path)} line {n}: expected "name: value", got {line!r}')
+        key, value = line.split(':', 1)
+        key = key.strip().lower()
+        meta[key] = value.strip()
+    meta['slug'] = os.path.splitext(os.path.basename(path))[0]
+    if not (meta.get('title') or meta.get('full_title')):
+        raise BuildError(f'{rel(path)}: needs a "title:" setting')
+    return meta, text[m.end():]
+
+
+def rel(path):
+    return os.path.relpath(path, ROOT)
+
+
+# ------------------------------------------------------------------ menu
+
+def read_menu_file():
+    """_includes/menu.txt -> list of entries: ('link', label, href) or ('section', name, [(order, label, href)])."""
+    entries = []
+    for n, line in enumerate(read(os.path.join(ROOT, '_includes', 'menu.txt')).split('\n'), 1):
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        parts = [p.strip() for p in line.split('|')]
+        if line[0] in ' \t':
+            if not entries or entries[-1][0] != 'section' or len(parts) != 3:
+                raise BuildError(f'_includes/menu.txt line {n}: an indented line must be "order | label | address" under a section')
+            try:
+                order = float(parts[0])
+            except ValueError:
+                raise BuildError(f'_includes/menu.txt line {n}: "{parts[0]}" is not a number')
+            entries[-1][2].append((order, parts[1], parts[2]))
+        elif len(parts) == 2:
+            entries.append(('link', parts[0], parts[1]))
+        else:
+            entries.append(('section', parts[0], []))
+    return entries
+
+
+def build_menu(pages):
+    """Combine menu.txt with the "menu:" settings of the pages."""
+    entries = read_menu_file()
+    sections = {name.lower(): items for kind, name, items in entries if kind == 'section'}
+    for meta, _ in pages:
+        sec = meta.get('menu')
+        if not sec:
+            continue
+        if sec.lower() not in sections:
+            raise BuildError(f'pages/{meta["slug"]}.html: menu section "{sec}" is not in _includes/menu.txt '
+                             f'(sections: {", ".join(n for k, n, _ in entries if k == "section")})')
+        try:
+            order = float(meta.get('order') or 1000)
+        except ValueError:
+            raise BuildError(f'pages/{meta["slug"]}.html: order "{meta["order"]}" is not a number')
+        sections[sec.lower()].append((order, meta.get('menu_label') or meta.get('title'), meta['slug'] + '.html'))
+    for items in sections.values():
+        items.sort(key=lambda x: x[0])  # stable: equal numbers keep file/alphabetical order
+    return entries
+
+
+def menu_html(entries, section=None, current=None):
+    """The <li> items of the menu, with the current section and page marked."""
+    esc = lambda s: html.escape(s, quote=False)
+    cur = lambda href: ' aria-current="page"' if href == current else ''
+    out = []
+    for kind, name, items in entries:
+        if kind == 'link':
+            out.append(f'      <li><a href="{items}"{cur(items)}>{esc(name)}</a></li>\n')
+        elif items:  # a section with nothing in it is left out
+            here = ' aria-current="page"' if section and section.lower() == name.lower() else ''
+            links = ''.join(f'<li><a href="{html.escape(href)}"{cur(href)}>{esc(label)}</a></li>' for _, label, href in items)
+            out.append(f'      <li><button aria-expanded="false"{here}>{esc(name)}</button><ul class="drop">\n        {links}</ul></li>\n')
+    return ''.join(out)
+
+
+# ------------------------------------------------------------------ rendering
+
+SCRIPT = re.compile(r'<script\b.*?</script>\n?', flags=re.S)
+
+
+def render(meta, content, menu):
+    """A full page. meta: the page's settings; content: its HTML (with any {{ block }} still to fill in)."""
+    try:
+        content = fill(content, {k: f() for k, f in BLOCKS.items() if '{{' in content and k in content})
+    except Exception as e:
+        raise BuildError(f'pages/{meta["slug"]}.html: could not fill in a block ({e})')
+    title = meta.get('full_title') or f'{meta["title"]} | {SITE}'
+    head = fill(include('head.html'), {
+        'title': html.escape(title, quote=False),
+        'description': html.escape(meta.get('description', '')),
+        'search': html.escape(meta.get('search', '')),
+        'base': f'<base href="{meta["base"]}">\n' if meta.get('base') else '',
+    })
+    header = fill(include('header.html'), {'menu': menu_html(menu, meta.get('menu'), meta.get('current', meta['slug']) + '.html')})
+    if meta.get('header_html'):
+        top = meta['header_html']
+    elif meta.get('header', '').lower() == 'none':
+        top = ''
+    else:
+        h1 = meta.get('h1') or meta['title']
+        lead = f'<p class="lead">{meta["lead"]}</p>' if meta.get('lead') else ''
+        kicker = f'<p class="kicker">{meta["kicker"]}</p>' if meta.get('kicker') else ''
+        top = f'''<section class="phead"><div class="wrap">
+  {kicker}
+  <h1>{h1}</h1>
+  {lead}
 </div></section>
 '''
-    css = ('<style>\n' + p['css'].strip() + '\n</style>\n') if p.get('css') else ''
-    js = ('<script>\n{\n' + p['js'].strip() + '\n}\n</script>\n') if p.get('js') else ''
-    return h + head + css + p['body'].strip() + '\n\n' + FOOT + '<script src="assets/js/cgca.js"></script>\n' + js + '</body>\n</html>\n'
+    scripts = ''.join(s if s.endswith('\n') else s + '\n' for s in SCRIPT.findall(content))
+    body = SCRIPT.sub('', content).strip()
+    return (head + '\n' + header + '\n' + top + body + '\n\n' + include('footer.html') + '\n'
+            '<script src="assets/js/cgca.js"></script>\n' + scripts + '</body>\n</html>\n')
 
 
-def strip_tags(s):
-    return html.unescape(re.sub(r'<[^>]+>', '', s))
-
-
-def update_home_talks():
-    """Rewrite the generated list of the Center's own public talks in index.html from content/posts.py."""
-    events = [p for p in POSTS if p['kind'] == 'event']
-    rows = ',\n'.join('    ' + json.dumps({'date': p['event_date'], 'title': strip_tags(p['title']),
-                                           'text': strip_tags(p['lead']), 'url': p['url']}, ensure_ascii=False)
-                      for p in events)
-    block = ('  // BEGIN cgcaTalks (generated by build/build.py from content/posts.py; edit that file, not this list)\n'
-             '  const cgcaTalks = [\n' + rows + '\n  ].map(t => ({...t, series: "CGCA public talk"}));\n  // END cgcaTalks')
-    global idx
-    new = re.sub(r'  // BEGIN cgcaTalks.*?// END cgcaTalks', lambda m: block, idx, count=1, flags=re.S)
-    if new != idx:
-        open(INDEX, 'w', encoding='utf-8').write(new)
-        idx = new
-        print('updated index.html (public talks list)')
+def post_meta(p):
+    """Settings for a news or event page made by build/post_page.py."""
+    js = f'<script>\n{{\n{p["js"].strip()}\n}}\n</script>\n' if p.get('js') else ''
+    return (dict(slug=p['slug'], title=p['title'], description=p['desc'], search=p['search'], base=p.get('base'),
+                 menu='News & Events', current=p.get('current'), header_html=p['header']),
+            p['body'] + '\n' + js, p['path'])
 
 
 def main():
-    update_home_talks()
-    for p in PAGES + post_pages(POSTS):
-        rel = p.get('path', p['slug'] + '.html')
-        out = os.path.join(ROOT, rel)
+    pages = [parse_page(f) for f in sorted(glob.glob(os.path.join(ROOT, 'pages', '*.html')))]
+    menu = build_menu(pages)
+    outputs = [(m, c, m['slug'] + '.html') for m, c in pages] + [post_meta(p) for p in post_pages(POSTS)]
+    written = []
+    for meta, content, path in outputs:
+        out = os.path.join(ROOT, path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        with open(out, 'w', encoding='utf-8') as f:
-            f.write(page(p))
-        print('wrote', rel)
+        new = render(meta, content, menu)
+        if not os.path.exists(out) or read(out) != new:
+            with open(out, 'w', encoding='utf-8') as f:
+                f.write(new)
+            print('wrote', path)
+        written.append(path)
+    # remove pages whose source was deleted since the last build
+    old = [l.strip() for l in read(MANIFEST).split('\n') if l.strip() and not l.startswith('#')] if os.path.exists(MANIFEST) else []
+    for path in sorted(set(old) - set(written)):
+        if os.path.exists(os.path.join(ROOT, path)):
+            os.remove(os.path.join(ROOT, path))
+            print('removed', path)
+    with open(MANIFEST, 'w', encoding='utf-8') as f:
+        f.write('# Pages written by build/build.py; used to delete pages whose source is removed. Don\'t edit.\n'
+                + '\n'.join(sorted(written)) + '\n')
+    print(f'{len(written)} pages up to date')
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except BuildError as e:
+        sys.exit(f'Build stopped: {e}')
