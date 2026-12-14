@@ -101,7 +101,7 @@ def _check_position(p):
         raise BuildError(f'{p["file"]}: "status:" must be open or closed')
 
 
-def _check_event(e):
+def _check_meeting(e):
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', e['start']):
         raise BuildError(f'{e["file"]}: "start:" must look like 2027-04-15')
 
@@ -111,6 +111,6 @@ def load_positions():
     return sorted(load_simple('positions', ['title', 'lead'], _check_position), key=lambda p: p['slug'], reverse=True)
 
 
-def load_events():
-    """content/events/, most recent meeting first."""
-    return sorted(load_simple('events', ['title', 'dates', 'start'], _check_event), key=lambda e: e['start'], reverse=True)
+def load_meetings():
+    """content/meetings/, most recent meeting first."""
+    return sorted(load_simple('meetings', ['title', 'dates', 'start'], _check_meeting), key=lambda e: e['start'], reverse=True)

@@ -1,6 +1,6 @@
 """
 Layouts of the position pages (content/positions/ -> positions/<name>/) and meeting pages
-(content/events/ -> events/<name>/). Each function returns (settings, HTML, output path) for build.py.
+(content/meetings/ -> meetings/<name>/). Each function returns (settings, HTML, output path) for build.py.
 """
 import html, re
 
@@ -54,9 +54,9 @@ def position_pages(positions):
     return out
 
 
-def event_pages(events):
+def meeting_pages(meetings):
     out = []
-    for e in events:
+    for e in meetings:
         cards = ''
         if e.get('important_dates'):
             cards += f'<div class="card"><h2>Important dates</h2><p>{e["important_dates"]}</p></div>'
@@ -82,5 +82,5 @@ def event_pages(events):
                          description=e.get('description') or f'{e["title"]}, {e["dates"]}, hosted by the CGCA.',
                          search='A conference or collaboration meeting page from a university astrophysics centre, with the programme, registration, lodging and travel information.',
                          base='../../', section_of='meetings', current='meetings'),
-                    body, f'events/{e["slug"]}/index.html'))
+                    body, f'meetings/{e["slug"]}/index.html'))
     return out

@@ -9,7 +9,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'content')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sources import load_events, load_positions, load_posts  # noqa: E402
+from sources import load_meetings, load_positions, load_posts  # noqa: E402
 from item_pages import mail_link  # noqa: E402
 
 _posts = None
@@ -88,15 +88,15 @@ def open_positions():
 
 
 def meetings():
-    """Meetings in content/events/, most recent first, for the Meetings page."""
+    """Meetings in content/meetings/, most recent first, for the Meetings page."""
     items = []
-    for e in load_events():
+    for e in load_meetings():
         contact = mail_link(e['contact_email'], 'Contact organizers', 'mail btn line small') if e.get('contact_email') else ''
         items.append(f'''<li>
 <div>
-<h2><a href="events/{e["slug"]}/">{e["title"]}</a></h2>
+<h2><a href="meetings/{e["slug"]}/">{e["title"]}</a></h2>
 <p>{e["dates"]}</p></div>
-<div class="actions"><a class="btn gold small" href="events/{e["slug"]}/">Meeting site</a>{contact}</div></li>''')
+<div class="actions"><a class="btn gold small" href="meetings/{e["slug"]}/">Meeting site</a>{contact}</div></li>''')
     return '<ul class="mlist">\n' + '\n'.join(items) + '\n</ul>'
 
 

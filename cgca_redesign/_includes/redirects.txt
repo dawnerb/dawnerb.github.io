@@ -1,0 +1,16 @@
+# Old addresses that should keep working, and where they now go. One per line:
+#     old address | new address
+# Addresses are written from the top of the site, without the domain. End a folder-style address with "/".
+# The build writes a small page at each old address that sends visitors (and search engines) to the new one.
+# Use this when you rename or remove a page that other sites, emails or bookmarks may link to.
+
+# Meeting sites moved from events/ to meetings/ in the 2026 redesign
+events/2018mwrm/ | meetings/2018mwrm/
+events/2019lvc/  | meetings/2019lvc/
+events/2020lvc/  | meetings/2020lvc/
+events/2021lvk/  | meetings/2021lvk/
+
+# Folder addresses on their own go to the overview pages
+events/          | meetings.html
+meetings/        | meetings.html
+positions/       | positions.html

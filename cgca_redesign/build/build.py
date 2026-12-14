@@ -9,23 +9,25 @@ Reads:   content/pages/*.html         one file per page: a short settings block,
          _includes/menu.txt           menu sections, their order, and links to other sites
          content/posts/*.html         one file per news story or public event: settings, then the article
          content/positions/*.html     one file per job advertisement
-         content/events/*.html        one file per meeting or conference the Center hosted
+         content/meetings/*.html      one file per meeting or conference the Center hosted
+         _includes/redirects.txt      old addresses that should forward to new ones
          content/*.csv                members and former members (see build/blocks.py)
 Writes:  content/pages/visitors.html             -> visitors.html
          content/posts/2026-09-10-public-talk.html -> 2026/09/10/public-talk.html
          content/positions/2026-faculty.html       -> positions/2026-faculty/index.html  (address /positions/2026-faculty/)
-         content/events/2018mwrm.html              -> events/2018mwrm/index.html         (address /events/2018mwrm/)
+         content/meetings/2018mwrm.html            -> meetings/2018mwrm/index.html       (address /meetings/2018mwrm/)
+         plus a small forwarding page at each old address listed in _includes/redirects.txt
          Pages whose source file was removed are deleted (tracked in build/generated.txt).
 """
-import glob, html, os, re, sys
+import glob, html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, 'build'), os.path.join(ROOT, 'content')]
 from sources import BuildError, parse_file, rel  # noqa: E402
 from blocks import BLOCKS, posts  # noqa: E402
 from post_page import post_pages  # noqa: E402
-from item_pages import event_pages, position_pages  # noqa: E402
-from sources import load_events, load_positions  # noqa: E402
+from item_pages import meeting_pages, position_pages  # noqa: E402
+from sources import load_meetings, load_positions  # noqa: E402
 
 SITE = 'Leonard E. Parker Center for Gravitation, Cosmology & Astrophysics'
 MANIFEST = os.path.join(ROOT, 'build', 'generated.txt')
@@ -157,6 +159,48 @@ def render(meta, content, menu):
             '<script src="assets/js/cgca.js"></script>\n' + scripts + '</body>\n</html>\n')
 
 
+def read_redirects(outputs):
+    """_includes/redirects.txt -> [(old output file, new address)]; checks each new address exists."""
+    targets = {path for _, _, path in outputs} | {path[:-len('index.html')] for _, _, path in outputs if path.endswith('/index.html')}
+    out = []
+    for n, line in enumerate(read(os.path.join(ROOT, '_includes', 'redirects.txt')).split('\n'), 1):
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        parts = [p.strip().lstrip('/') for p in line.split('|')]
+        if len(parts) != 2 or not all(parts):
+            raise BuildError(f'_includes/redirects.txt line {n}: expected "old address | new address"')
+        old, new = parts
+        if new.split('#')[0] not in targets and not re.match(r'https?://', new):
+            raise BuildError(f'_includes/redirects.txt line {n}: "{new}" is not a page the build makes')
+        old_file = old + 'index.html' if old.endswith('/') else (old if old.endswith('.html') else old + '/index.html')
+        if old_file in targets:
+            raise BuildError(f'_includes/redirects.txt line {n}: "{old}" is a page the build makes, so it can\'t also forward')
+        out.append((old_file, new))
+    return out
+
+
+def redirect_page(old_file, new):
+    """A tiny page that forwards to new (keeping any #section), for an address that has moved."""
+    url = new if re.match(r'https?://', new) else '../' * old_file.count('/') + new
+    full = new if re.match(r'https?://', new) else 'https://cgca.uwm.edu/' + new
+    u = html.escape(url)
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>This page has moved</title>
+<link rel="canonical" href="{html.escape(full)}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={u}">
+<script>location.replace({json.dumps(url)} + location.hash)</script>
+</head>
+<body>
+<p>This page has moved to <a href="{u}">{html.escape(full)}</a>.</p>
+</body>
+</html>
+'''
+
+
 def post_meta(p):
     """Settings for a news or event page made by build/post_page.py."""
     js = f'<script>\n{{\n{p["js"].strip()}\n}}\n</script>\n' if p.get('js') else ''
@@ -169,15 +213,16 @@ def main():
     pages = [parse_page(f) for f in sorted(glob.glob(os.path.join(ROOT, 'content', 'pages', '*.html')))]
     menu = build_menu(pages)
     by_slug = {m['slug']: m for m, _ in pages}
-    items = position_pages(load_positions()) + event_pages(load_events())
+    items = position_pages(load_positions()) + meeting_pages(load_meetings())
     for meta, _, _ in items:  # list them in the menu section of their overview page (Positions, Meetings)
         meta['menu'] = by_slug.get(meta.pop('section_of'), {}).get('menu')
     outputs = ([(m, c, m['slug'] + '.html') for m, c in pages] + [post_meta(p) for p in post_pages(posts())] + items)
+    outputs += [(dict(raw=True), redirect_page(old, new), old) for old, new in read_redirects(outputs)]
     written = []
     for meta, content, path in outputs:
         out = os.path.join(ROOT, path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        new = render(meta, content, menu)
+        new = content if meta.get('raw') else render(meta, content, menu)
         if not os.path.exists(out) or read(out) != new:
             with open(out, 'w', encoding='utf-8') as f:
                 f.write(new)
