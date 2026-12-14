@@ -100,7 +100,7 @@ Each one only commits when something actually changed.
 | Astronomy Club meetings | Google Calendar "UWM Astronomy Club" | `tools/update_seminars.py --calendar … --out assets/data/astroclub.json` | `assets/data/astroclub.json` |
 | Coffeeshop Astrophysics talks | https://coffee.cgca.uwm.edu/talks/ (read from the page, which has no feed) | `tools/update_coffeeshop.py` | `assets/data/coffeeshop.json` |
 | Directory | Google Sheet "Published Roster" (auto-filled from the CGCA ROSTER sheet) | `tools/update_directory.py` | `assets/data/directory.json` |
-| Publications: the last 12 months, plus totals (papers, citations, h-index) for the whole library | CGCA ADS library `rPiNON1ZQjawuMxyDLfKTA` and the ADS metrics service | `tools/update_publications.py` | `assets/data/publications.json` |
+| Publications: the last 12 months, plus totals (papers, citations, h-index) for the whole library | CGCA ADS library `rPiNON1ZQjawuMxyDLfKTA` and the ADS metrics service | `tools/update_publications.py` | `assets/data/publications.json`, `assets/data/publications-authors.json` |
 
 - The steps run independently: if one source is down, the others still update, and the run is marked as
   failed so GitHub e-mails the repository admins.
@@ -120,6 +120,14 @@ The **Publications** page has two parts, both read from `assets/data/publication
 - **Papers from the past 12 months**, newest first and grouped by month, with a search box and a "Refereed only"
   filter. Each paper links to its ADS page, arXiv and DOI.
 
+**Search covers every author.** The list shows only the first few authors of each paper, but the search box looks
+through the full author lists, so searching for a CGCA member finds collaboration papers where they are author
+number 900. When a paper matches because of an author who isn't shown, the entry says "Including Kaplan, David L."
+Searches ignore accents and capitals, and every word must match ("david kaplan" works). The full lists are in
+`assets/data/publications-authors.json`; it's large (a collaboration paper has about 1,800 authors), so it is a
+separate file that the page loads only when someone starts searching. Each name is stored once, and each paper
+lists positions in that name table. If the file is missing, the search falls back to the authors shown.
+
 **Where the papers come from.** Everything is driven by the ADS library
 [`rPiNON1ZQjawuMxyDLfKTA`](https://ui.adsabs.harvard.edu/public-libraries/rPiNON1ZQjawuMxyDLfKTA).
 To get a paper onto the website, add it to that library on ADS (the library's owner or collaborators can do this).
@@ -134,7 +142,8 @@ It appears on the site after the next daily run. The website itself never needs 
 2. Asks the ADS search API for the bibcodes of **all** papers in the library.
 3. Sends those bibcodes to the ADS **metrics** service (`POST /v1/metrics`) and keeps three numbers:
    `basic stats → number of papers`, `citation stats → total number of citations` and `indicators → h`.
-4. Writes `assets/data/publications.json` only if something changed. The page's "Last updated" date is the date of
+4. Writes `assets/data/publications.json`, and the full author lists to `assets/data/publications-authors.json`,
+   only if something changed. The page's "Last updated" date is the date of
    the last change.
 
 **Safeguards.**

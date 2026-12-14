@@ -17,6 +17,10 @@ from datetime import date, datetime, timezone
 LIBRARY_ID = "rPiNON1ZQjawuMxyDLfKTA"
 API = "https://api.adsabs.harvard.edu/v1"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "data", "publications.json")
+# Every paper's full author list, for the page's search. Kept in its own file, loaded only when someone searches,
+# because collaboration papers have ~1,800 authors. Each name is stored once in "names"; each paper lists
+# positions in that table, in author order: {"names": [...], "papers": {"<bibcode>": [3, 17, ...]}}.
+OUT_AUTHORS = os.path.join(os.path.dirname(OUT), "publications-authors.json")
 FIELDS = "bibcode,title,author,year,pubdate,pub,volume,page,doi,identifier,property,citation_count,doctype"
 MONTHS = 12
 
@@ -106,6 +110,29 @@ def tidy(d):
     }
 
 
+def author_table(docs):
+    names = sorted({a.strip() for d in docs for a in (d.get("author") or []) if a.strip()})
+    pos = {n: i for i, n in enumerate(names)}
+    return {"names": names,
+            "papers": {d["bibcode"]: [pos[a.strip()] for a in (d.get("author") or []) if a.strip()] for d in docs}}
+
+
+def write_authors(docs):
+    """Write publications-authors.json if the author lists changed."""
+    table = author_table(docs)
+    text = json.dumps(table, ensure_ascii=False, separators=(",", ":"))
+    try:
+        with open(OUT_AUTHORS, encoding="utf-8") as f:
+            if f.read() == text:
+                return
+    except OSError:
+        pass
+    with open(OUT_AUTHORS + ".tmp", "w", encoding="utf-8") as f:
+        f.write(text)
+    os.replace(OUT_AUTHORS + ".tmp", OUT_AUTHORS)
+    print(f"wrote full author lists ({len(table['names'])} different names) to {os.path.normpath(OUT_AUTHORS)}")
+
+
 def main(source=None, metrics_source=None):
     totals = None
     if source:
@@ -124,6 +151,7 @@ def main(source=None, metrics_source=None):
     papers = [tidy(d) for d in docs]
     if not papers:
         sys.exit("ADS returned no papers; leaving publications.json untouched.")
+    write_authors(docs)
     data = {"library": f"https://ui.adsabs.harvard.edu/public-libraries/{LIBRARY_ID}", "since": since(),
             "count": len(papers), "refereed": sum(p["refereed"] for p in papers),
             "citations": sum(p["citations"] or 0 for p in papers), "papers": papers}

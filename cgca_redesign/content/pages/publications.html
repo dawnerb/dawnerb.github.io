@@ -22,6 +22,7 @@ search: Page of a university astrophysics research centre website with a dark he
 .pt{font-family:var(--head);font-weight:600;font-size:17px;line-height:1.35;color:var(--ink);text-decoration:none}
 .pt:hover{color:var(--gold-ink);text-decoration:underline}
 .pa{font-size:15.5px}.pj{font-size:15px;color:var(--muted);font-style:italic}
+.pm{font-size:14px;color:var(--ink)}.pm::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin:0 7px 2px 0;vertical-align:middle}
 .pi{font-size:14px;color:var(--muted)}.pi a{color:var(--muted);text-decoration-color:var(--gold);text-underline-offset:2px}
 .tagx{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--line);color:var(--muted);margin-left:4px}
 @media(max-width:600px){.pstats{grid-template-columns:minmax(0,1fr)}}
@@ -35,7 +36,7 @@ search: Page of a university astrophysics research centre website with a dark he
 <p class="pmeta">Totals for all papers in our <a href="https://ui.adsabs.harvard.edu/public-libraries/rPiNON1ZQjawuMxyDLfKTA">ADS library</a>, from ADS. <span id="s-updated"></span></p>
 <h2 class="psub">Papers from the past 12 months <span id="s-count"></span></h2>
 <div class="tools" role="search">
-<input id="pq" type="search" placeholder="Search titles, authors, journals" aria-label="Search publications">
+<input id="pq" type="search" placeholder="Search titles, any author, journals" aria-label="Search publications">
 <button class="chip" id="pref" aria-pressed="false">Refereed only</button>
 <span class="count" id="pcount" aria-live="polite"></span>
 </div>
