@@ -169,7 +169,8 @@ If a box shows "–", ADS has renamed one of the fields above: adjust `summarise
 
 - How many months the list covers: `MONTHS = 12` near the top of `tools/update_publications.py`.
 - A different ADS library: `LIBRARY_ID` in the same file (and the two ADS links in `content/pages/publications.html`).
-- How author lists are shortened ("A, B, and C" / "A, B, C et al."): `author_list()` in the same file.
+- How author lists are shortened ("A, B, and C" / "A, B, C et al."): `author_list()` in the same file. This only
+  changes what is shown; the search always uses the full lists.
 - The time of the daily run: the second `cron:` line in `.github/workflows/update-events.yml`, and the matching
   `github.event.schedule == '41 9 * * *'` condition on the Publications step.
 
@@ -543,10 +544,9 @@ Found during the redesign (December 2026). Tick them off or turn them into GitHu
 ### Broken or unreachable links
 
 - [ ] **`gravity.phys.uwm.edu` doesn't respond.** Affects the four gravitational-wave poster downloads
-      (Public Outreach page) and the Pulse-o-matic and Michelson interferometer "Learn more" links (Maker Faire page).
+      (Public Outreach page).
       Is the server retired, or reachable only on campus? If retired, host the poster PNGs in `assets/` instead.
-- [ ] **`lsc-group.phys.uwm.edu` doesn't respond.** Affects Jolien Creighton's homepage link (Faculty page) and
-      the Astronomy Club Wiki link.
+- [ ] **`lsc-group.phys.uwm.edu` doesn't respond.** Affects Jolien Creighton's homepage link (Faculty page).
 - [ ] **Doubletree hotel link is dead** (Visitors page, lodging list).
 - [ ] Non-UWM links were only partly checked. Run the **Check links** workflow once to get a complete list.
 
